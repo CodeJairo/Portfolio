@@ -1,103 +1,75 @@
-<section
-  id="sobre-mi"
-  class="relative py-24 px-6 sm:px-10 lg:px-32 overflow-hidden bg-gray-100 dark:bg-zinc-900 transition-colors"
->
-  <div class="text-center mb-12" data-aos="fade-up" data-aos-delay="80">
-    <h2 class="text-4xl font-extrabold text-zinc-900 dark:text-white mb-4">
-      Sobre mí
-    </h2>
-    <p class="text-zinc-700 dark:text-zinc-400 text-lg max-w-3xl mx-auto">
-      Ingeniería de software con visión integral: construyo interfaces de usuario interactivas y reactivas, sustentadas sobre arquitecturas backend escalables, seguras y de alto rendimiento.
-    </p>
+---
+import KineticHeading from "../components/kinetic-heading.astro";
+
+const traits = [
+  {
+    title: "Perfil full stack",
+    body: "Combino diseño y reactividad en el cliente con arquitectura robusta en el servidor. Creo soluciones completas: desde la experiencia de usuario hasta los modelos de datos y el despliegue continuo.",
+    tone: "bg-acid text-ink",
+  },
+  {
+    title: "Frontend reactivo y UI",
+    body: "Trabajo con <strong>Astro</strong>, <strong>Angular</strong> y <strong>React</strong>, con <strong>TypeScript</strong> y <strong>Tailwind CSS</strong>. Diseño interfaces modulares, accesibles y fluidas, con atención al detalle visual.",
+    tone: "bg-bone text-ink",
+  },
+  {
+    title: "Backend y bases de datos",
+    body: "APIs REST y servicios escalables con <strong>Python (FastAPI, Polars)</strong> y <strong>Node.js (NestJS, Express)</strong>, persistencia en <strong>PostgreSQL</strong> y <strong>Prisma</strong>, y caché con <strong>Redis</strong>.",
+    tone: "bg-cobalt text-bone",
+  },
+  {
+    title: "Seguridad y gobernanza",
+    body: "Autenticación <strong>JWT/RBAC</strong>, aislamiento de datos <strong>multi tenant</strong>, trazabilidad con logs de auditoría y sanitización de datos alineada con <strong>OWASP</strong>.",
+    tone: "bg-signal text-ink",
+  },
+  {
+    title: "Streaming y datos",
+    body: "Pipelines de eventos distribuidos con <strong>Redpanda / Kafka</strong> y procesamiento analítico de alto rendimiento, para sistemas desacoplados, consistentes y reactivos.",
+    tone: "bg-ink text-bone dark:bg-bone dark:text-ink",
+  },
+  {
+    title: "Calidad y DevOps",
+    body: "Desarrollo guiado por pruebas (<strong>TDD</strong>), diseño guiado por el dominio (<strong>DDD</strong>), contenedores con <strong>Docker</strong> y despliegues automatizados con <strong>GitHub Actions</strong>.",
+    tone: "bg-acid text-ink",
+  },
+];
+---
+
+<section id="sobre-mi" aria-labelledby="sobre-mi-title" class="relative overflow-hidden border-t-[3px] border-ink bg-concrete py-20 dark:border-bone dark:bg-ink">
+  <div class="px-4 md:px-8">
+    <KineticHeading id="sobre-mi-title" lines={["Sobre mí"]} size="xl" />
+    <div class="mt-6 flex flex-wrap items-end justify-between gap-6">
+      <p class="max-w-[60ch] text-lg md:text-xl" data-reveal>
+        Ingeniería de software con visión integral: interfaces interactivas sobre arquitecturas backend escalables, seguras y de alto rendimiento.
+      </p>
+      <div class="flex items-center gap-4">
+        <p class="text-sm font-bold" id="throw-hint" data-throw-hint hidden>Arrastra y lanza las tarjetas.</p>
+        <button
+          type="button"
+          data-throw-reset
+          hidden
+          aria-describedby="throw-hint"
+          class="cursor-pointer border-[3px] border-ink bg-bone px-4 py-2 font-bold shadow-brutal-sm hover:bg-acid active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:border-bone dark:bg-ink dark:shadow-brutal-acid-sm dark:hover:text-ink"
+        >
+          Ordenar tarjetas
+        </button>
+      </div>
+    </div>
   </div>
 
-  <div
-    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto"
-    data-aos="fade-up"
-    data-aos-delay="120"
-  >
-    <!-- Card 1: Perfil Integral -->
-    <div
-      class="rounded-2xl p-6 border shadow-md not-dark:shadow-xl bg-white text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700 hover:shadow-pink-400/30 transition duration-300"
-      data-aos="zoom-in-up"
-      data-aos-delay="80"
-    >
-      <h3 class="text-xl font-bold text-pink-500 dark:text-pink-400 mb-3">
-        Perfil Full-Stack
-      </h3>
-      <p class="leading-relaxed">
-        Combino diseño y reactividad en el cliente con arquitectura robusta en el servidor. Creo soluciones completas: desde la experiencia de usuario y componentes visuales hasta modelos de datos y despliegue continuo.
-      </p>
-    </div>
-
-    <!-- Card 2: Frontend Moderno -->
-    <div
-      class="rounded-2xl p-6 border shadow-md not-dark:shadow-xl bg-white text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700 hover:shadow-purple-400/30 transition duration-300"
-      data-aos="zoom-in-up"
-      data-aos-delay="140"
-    >
-      <h3 class="text-xl font-bold text-purple-600 dark:text-purple-400 mb-3">
-        Frontend Reactivo & UI
-      </h3>
-      <p class="leading-relaxed">
-        Especializado en <strong>Astro</strong>, <strong>Angular</strong> y <strong>React</strong> con <strong>TypeScript</strong> y <strong>Tailwind CSS</strong>. Diseño interfaces modulares, accesibles, fluidas y con especial atención al detalle visual e interacción.
-      </p>
-    </div>
-
-    <!-- Card 3: Backend & Datos -->
-    <div
-      class="rounded-2xl p-6 border shadow-md not-dark:shadow-xl bg-white text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700 hover:shadow-blue-400/30 transition duration-300"
-      data-aos="zoom-in-up"
-      data-aos-delay="200"
-    >
-      <h3 class="text-xl font-bold text-blue-600 dark:text-blue-400 mb-3">
-        Backend & Bases de Datos
-      </h3>
-      <p class="leading-relaxed">
-        Construcción de APIs REST y servicios escalables con <strong>Python (FastAPI, Polars)</strong> y <strong>Node.js (NestJS, Express)</strong>, con persistencia en <strong>PostgreSQL</strong>, <strong>Prisma ORM</strong> y almacenamiento en caché con <strong>Redis</strong>.
-      </p>
-    </div>
-
-    <!-- Card 4: Seguridad & Gobernanza -->
-    <div
-      class="rounded-2xl p-6 border shadow-md not-dark:shadow-xl bg-white text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700 hover:shadow-yellow-400/30 transition duration-300"
-      data-aos="zoom-in-up"
-      data-aos-delay="260"
-    >
-      <h3 class="text-xl font-bold text-amber-700 dark:text-yellow-400 mb-3">
-        Seguridad & Gobernanza
-      </h3>
-      <p class="leading-relaxed">
-        Implementación de esquemas de autenticación <strong>JWT/RBAC</strong>, aislamiento de datos <strong>multi-tenant</strong>, trazabilidad con logs de auditoría y sanitización de datos alineada a buenas prácticas <strong>OWASP</strong>.
-      </p>
-    </div>
-
-    <!-- Card 5: Streaming & Eventos -->
-    <div
-      class="rounded-2xl p-6 border shadow-md not-dark:shadow-xl bg-white text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700 hover:shadow-green-400/30 transition duration-300"
-      data-aos="zoom-in-up"
-      data-aos-delay="320"
-    >
-      <h3 class="text-xl font-bold text-green-600 dark:text-green-400 mb-3">
-        Streaming & Datos
-      </h3>
-      <p class="leading-relaxed">
-        Pipelines de eventos distribuidos con <strong>Redpanda / Kafka</strong> y procesamiento analítico de alto rendimiento. Arquitectura orientada a eventos para sistemas desacoplados, consistentes y reactivos.
-      </p>
-    </div>
-
-    <!-- Card 6: Calidad & DevOps -->
-    <div
-      class="rounded-2xl p-6 border shadow-md not-dark:shadow-xl bg-white text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700 hover:shadow-cyan-400/30 transition duration-300"
-      data-aos="zoom-in-up"
-      data-aos-delay="380"
-    >
-      <h3 class="text-xl font-bold text-cyan-600 dark:text-cyan-400 mb-3">
-        Calidad & DevOps
-      </h3>
-      <p class="leading-relaxed">
-        Enfoque de ingeniería orientado a pruebas (<strong>TDD</strong>), diseño guiado por el dominio (<strong>DDD</strong>), contenerización con <strong>Docker</strong> y automatización de despliegues continuos con <strong>GitHub Actions</strong>.
-      </p>
-    </div>
+  <div data-throw-board class="relative mx-4 mt-12 grid gap-8 py-6 md:mx-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+    {
+      traits.map((trait) => (
+        <article
+          data-throwable
+          class={`relative touch-pan-y border-[3px] border-ink p-6 shadow-brutal dark:border-bone dark:shadow-brutal-acid ${trait.tone}`}
+        >
+          <h3 class="font-display mb-3 text-3xl uppercase leading-none" style="--wdth: 80; --wght: 880;">
+            {trait.title}
+          </h3>
+          <p class="leading-relaxed [&_strong]:font-bold" set:html={trait.body} />
+        </article>
+      ))
+    }
   </div>
 </section>
