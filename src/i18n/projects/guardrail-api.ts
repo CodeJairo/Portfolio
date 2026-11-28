@@ -13,6 +13,7 @@ interface GuardrailContent {
     badges: [string, string, string];
     intro: string;
     repoCta: string;
+    npmCta: string;
     installLabel: string;
   };
   metrics: {
@@ -73,6 +74,7 @@ const es: GuardrailContent = {
     intro:
       "Herramienta de línea de comandos para desarrolladores backend y pipelines de CI/CD. Combina linting de contratos OpenAPI contra fallos OWASP API Security con probes dinámicos en vivo para prevenir fugas de seguridad antes del despliegue.",
     repoCta: "Ver repositorio en GitHub",
+    npmCta: "Ver paquete en npm",
     installLabel: "Comando de instalación",
   },
   metrics: {
@@ -169,6 +171,7 @@ const en: GuardrailContent = {
     intro:
       "A command-line tool for backend developers and CI/CD pipelines. It combines OpenAPI contract linting against OWASP API Security flaws with live dynamic probes to prevent security leaks before deployment.",
     repoCta: "View repository on GitHub",
+    npmCta: "View package on npm",
     installLabel: "Install command",
   },
   metrics: {
