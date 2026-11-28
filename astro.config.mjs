@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://codejairo.netlify.app",
+  site: "https://codejairo.me",
   // Español en la raíz (URLs actuales intactas) e inglés bajo /en/.
   // Mantener sincronizado con src/i18n/ui.ts.
   i18n: {

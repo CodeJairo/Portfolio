@@ -1,4 +1,7 @@
 # Netlify: redirecciones permanentes.
+# Dominio principal: codejairo.me. El subdominio de Netlify redirige para no duplicar contenido en buscadores.
+https://codejairo.netlify.app/*  https://codejairo.me/:splat  301!
+
 # ESP Contrata se llamaba antes "Pleroma"; se conserva la URL vieja para enlaces externos.
 /projects/pleroma     /projects/esp-contrata/   301
 /projects/pleroma/    /projects/esp-contrata/   301

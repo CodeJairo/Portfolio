@@ -13,7 +13,7 @@ import { getLangFromUrl } from "../i18n/utils";
 const { meta } = getHomeContent(getLangFromUrl(Astro.url));
 ---
 
-<Layout title={meta.title} description={meta.description} ogImage="/profile.png">
+<Layout title={meta.title} description={meta.description}>
   <Section1 />
   <Section2 />
   <Section3 />

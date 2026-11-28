@@ -8,7 +8,7 @@ Este archivo define el contexto arquitectónico, estructura, convenciones de có
 
 - **Propósito:** Portafolio técnico profesional orientado a destacar experiencia en ingeniería de software, desarrollo full stack, arquitectura backend, diseño de interfaces y proyectos clave de alto impacto.
 - **Autor:** Jairo Esteban Herrera Rentería ([GitHub: codejairo](https://github.com/codejairo) / [LinkedIn: codejairo](https://www.linkedin.com/in/codejairo/)).
-- **Dominio / Producción:** `https://codejairo.netlify.app`
+- **Dominio / Producción:** `https://codejairo.me`
 - **Idiomas:** Español (por defecto, en la raíz `/`) e inglés (bajo `/en/`). Ver sección 4.5.
 
 ---
@@ -34,7 +34,8 @@ Este archivo define el contexto arquitectónico, estructura, convenciones de có
 Portfolio/
 ├── .astro/                  # Tipos y caché generada por Astro
 ├── public/                  # Assets estáticos servidos directamente
-│   ├── _redirects           # Redirecciones 301 de Netlify (p. ej. la URL antigua /projects/pleroma)
+│   ├── _redirects           # Redirecciones 301 de Netlify (netlify.app → codejairo.me, URL antigua /projects/pleroma)
+│   ├── robots.txt           # Directivas de rastreo y ubicación del sitemap
 │   ├── favicon.ico
 │   ├── favicon.svg
 │   └── fonts/               # Fuentes Satoshi-Regular y Satoshi-Bold (.woff2)
@@ -82,7 +83,6 @@ Portfolio/
 ├── astro.config.mjs         # Configuración de Astro, Vite y plugins
 ├── package.json             # Scripts y dependencias del proyecto
 ├── pnpm-lock.yaml           # Bloqueo de dependencias pnpm
-├── robots.txt               # Directivas de rastreo de motores de búsqueda
 ├── tsconfig.json            # Configuración estricta de TypeScript ("astro/tsconfigs/strict")
 └── README.md                # Resumen técnico y perfil del autor
 ```
@@ -94,7 +94,7 @@ Portfolio/
 ### 4.1. Layout Base (`src/layouts/Layout.astro`)
 - **Navegación SPA & Transiciones:** Astro `<ClientRouter />` para navegación fluida e instantánea entre rutas, con resincronización de tema y reactivación del árbol Alpine (`Alpine.initTree(document.body)`) en `astro:after-swap`.
 - **Gestión de Tema (Dark/Light):** Script inline en el `<head>` para evitar FOUC (Flash of Unstyled Content), leyendo de `localStorage` con fallback a `'dark'`.
-- **SEO & Metadatos Dinámicos:** Soporte configurable de OpenGraph y Twitter Cards por proyecto (`ogImage`, `ogType`, `canonical`), verificación de Google Search Console, Schema.org en formato `application/ld+json` con tipo `Person`.
+- **SEO & Metadatos Dinámicos:** Soporte configurable de OpenGraph y Twitter Cards por proyecto (`ogImage`, `ogType`, `canonical`), verificación de Google Search Console, Schema.org en formato `application/ld+json` (`@graph` con `Person` —nombre real + `alternateName` "codejairo"— y `WebSite`). La imagen social por defecto se genera desde `src/assets/profile.png` con `getImage`.
 - **Fondo:** retícula técnica (`currentColor`) y capa de ruido procedimental SVG. Importa `global.css` una sola vez para todo el sitio.
 - **Motor de animación (`src/scripts/motion/index.ts`):**
   - Se inicializa en `astro:page-load` y se desmonta en `astro:before-swap` (`gsap.matchMedia().revert()` + kill de ScrollTriggers) para no duplicar instancias en la navegación SPA.

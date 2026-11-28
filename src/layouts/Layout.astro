@@ -3,6 +3,8 @@ import Navbar from "../components/navbar.astro";
 import Footer from "../components/footer.astro";
 import ModalButton from "../components/modal-button.astro";
 import { ClientRouter } from "astro:transitions";
+import { getImage } from "astro:assets";
+import profileImg from "../assets/profile.png";
 import "../styles/global.css";
 import { defaultLang, hreflangs, ogLocales } from "../i18n/ui";
 import { getAlternates, getLangFromUrl, useTranslations } from "../i18n/utils";
@@ -17,14 +19,17 @@ interface Props {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
+// Foto de perfil optimizada: imagen social por defecto y `image` del schema Person.
+const profileSocial = await getImage({ src: profileImg, width: 1200, format: "jpg" });
+
 const {
   title = t("meta.title"),
   description = t("meta.description"),
-  ogImage = "/profile.png",
+  ogImage = profileSocial.src,
   ogType = "website",
 } = Astro.props;
 
-const siteUrl = Astro.site ? Astro.site.toString() : "https://codejairo.netlify.app";
+const siteUrl = Astro.site ? Astro.site.toString() : "https://codejairo.me";
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const socialImageUrl = ogImage.startsWith("http")
   ? ogImage
@@ -38,15 +43,36 @@ const alternates = getAlternates(Astro.url).map(({ lang: altLang, path }) => ({
 const hasAlternates = alternates.length > 1;
 const xDefault = alternates.find((alt) => alt.lang === defaultLang);
 
-const personSchema = {
+// Schema.org: une el nombre real y la marca "codejairo" en una sola entidad para los buscadores.
+const personId = new URL("#person", siteUrl).href;
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Jairo Herrera",
-  url: siteUrl,
-  sameAs: ["https://github.com/codejairo", "https://www.linkedin.com/in/codejairo/"],
-  jobTitle: t("meta.jobTitle"),
-  description: t("meta.personDescription"),
-  knowsLanguage: ["es", "en"],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: "Jairo Herrera",
+      alternateName: ["codejairo", "CodeJairo", "Jairo Esteban Herrera Rentería"],
+      givenName: "Jairo Esteban",
+      familyName: "Herrera Rentería",
+      url: siteUrl,
+      image: new URL(profileSocial.src, siteUrl).href,
+      sameAs: ["https://github.com/codejairo", "https://www.linkedin.com/in/codejairo/"],
+      jobTitle: t("meta.jobTitle"),
+      description: t("meta.personDescription"),
+      knowsLanguage: ["es", "en"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": new URL("#website", siteUrl).href,
+      name: "CodeJairo",
+      alternateName: ["Jairo Herrera", "codejairo.me"],
+      url: siteUrl,
+      inLanguage: ["es", "en"],
+      author: { "@id": personId },
+      publisher: { "@id": personId },
+    },
+  ],
 };
 ---
 
@@ -115,7 +141,7 @@ const personSchema = {
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
       defer></script>
 
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <!-- Script Anti-FOUC para Tema y Soporte de Transiciones SPA -->
     <script is:inline>
