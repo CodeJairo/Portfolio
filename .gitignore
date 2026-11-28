@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Documentos personales (contienen datos sensibles)
+convenio.pdf
