@@ -15,6 +15,9 @@ import { initReveal } from "./reveal";
 import { initScramble } from "./scramble";
 import { initMarquee } from "./marquee";
 import { initPhysics } from "./physics";
+import { initStamp } from "./stamp";
+import { initWipe } from "./wipe";
+import { initTerminal } from "./terminal";
 
 gsap.registerPlugin(
   ScrollTrigger,
@@ -64,6 +67,10 @@ function init(): void {
       initKinetic(),
       initScramble(),
       initMarquee(),
+      // Efectos de identidad por página (solo actúan si existen sus atributos).
+      initStamp(),
+      initWipe(),
+      initTerminal(),
     ];
 
     if (fine) {

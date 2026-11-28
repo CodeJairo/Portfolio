@@ -1,0 +1,52 @@
+---
+/**
+ * Código de barras decorativo generado a partir de un texto (no es un código real escaneable).
+ * Las barras se derivan de los bits de cada carácter para que el patrón sea estable entre builds.
+ */
+interface Props {
+  value: string;
+  caption: string;
+  class?: string;
+}
+
+const { value, caption, class: className = "" } = Astro.props;
+
+const bars: Array<{ x: number; w: number }> = [];
+let cursor = 0;
+const push = (width: number, filled: boolean) => {
+  if (filled) bars.push({ x: cursor, w: width });
+  cursor += width;
+};
+
+// Guardas de inicio
+push(1, true);
+push(1, false);
+push(1, true);
+push(2, false);
+
+for (const char of value) {
+  const code = char.charCodeAt(0);
+  for (let bit = 6; bit >= 0; bit--) {
+    push((code >> bit) & 1 ? 3 : 1, true);
+    push((code + bit) % 3 === 0 ? 2 : 1, false);
+  }
+}
+
+// Guardas de cierre
+push(2, false);
+push(1, true);
+push(1, false);
+push(1, true);
+
+const total = cursor;
+---
+
+<figure class:list={["hx-barcode", className]}>
+  <svg viewBox={`0 0 ${total} 40`} preserveAspectRatio="none" class="block h-14 w-full" aria-hidden="true" focusable="false">
+    {bars.map((bar) => <rect x={bar.x} y="0" width={bar.w} height="40" fill="currentColor" />)}
+  </svg>
+  <figcaption class="mt-1 flex justify-between gap-3 font-mono text-xs tracking-[0.2em]">
+    <span>{value}</span>
+    <span>{caption}</span>
+  </figcaption>
+</figure>
