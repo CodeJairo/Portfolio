@@ -52,11 +52,11 @@ Portfolio/
 │   │   ├── modal-button.astro # Botón flotante y modal de contacto (Alpine.js)
 │   │   ├── navbar.astro     # Barra de navegación fija con backdrop blur
 │   │   ├── theme-toggle.astro # Switch Dark/Light con animación View Transitions
-│   │   └── projects/        # Bloques compartidos de los casos de estudio
-│   │       ├── project-hero.astro    # Hero con badges, titular cinético y CTAs
-│   │       ├── project-section.astro # Sección con titular brutal y reveal
-│   │       ├── project-gallery.astro # Galería con tilt + lightbox Alpine
-│   │       └── project-nav.astro     # Navegación "Siguiente caso de estudio"
+│   │   └── projects/        # Componentes de los casos de estudio
+│   │       ├── project-gallery.astro # Galería con tilt + lightbox Alpine (compartida)
+│   │       ├── esp/         # Identidad "expediente oficial": sello, folio, campos, notas al margen
+│   │       ├── higinex/     # Identidad "etiqueta de producto": rombos pictograma, código de barras
+│   │       └── guardrail/   # Identidad "terminal": prompt, bloques de salida, badges de severidad
 │   ├── layouts/
 │   │   └── Layout.astro     # Plantilla HTML global, SEO, Schema.org, script anti-FOUC, motor GSAP
 │   ├── pages/
@@ -71,7 +71,7 @@ Portfolio/
 │   │   └── section3.astro   # Sobre mí (Tarjetas: Quién soy, Stack, Metas, etc.)
 │   ├── styles/
 │   │   └── global.css       # Configuración Tailwind v4, animaciones, scrollbar y tema
-│   └── scripts/motion/      # Motor GSAP (index, eases, magnetic, tilt, kinetic, physics, reveal, scramble, marquee)
+│   └── scripts/motion/      # Motor GSAP (index, eases, magnetic, tilt, kinetic, physics, reveal, scramble, marquee, stamp, wipe, terminal)
 ├── astro.config.mjs         # Configuración de Astro, Vite y plugins
 ├── package.json             # Scripts y dependencias del proyecto
 ├── pnpm-lock.yaml           # Bloqueo de dependencias pnpm
@@ -94,7 +94,7 @@ Portfolio/
   - Un único `gsap.matchMedia()` con condiciones `fine` (puntero preciso), `reduce` (`prefers-reduced-motion`) y `desktop`. Con `reduce` no se ejecuta ninguna animación y se marca `data-motion="off"`.
   - Magnetismo y tilt solo con puntero fino; físicas (Draggable) solo en escritorio.
   - Se pausa `gsap.globalTimeline` mientras exista `data-is-animating` (círculo del theme toggle).
-  - API declarativa por atributos: `data-magnetic`, `data-magnetic-inner`, `data-tilt`, `data-depth`, `data-glare`, `data-kinetic`, `data-reveal`, `data-scramble`, `data-marquee`, `data-throw-board`, `data-throwable`, `data-throw-reset`.
+  - API declarativa por atributos: `data-magnetic`, `data-magnetic-inner`, `data-tilt`, `data-depth`, `data-glare`, `data-kinetic`, `data-reveal`, `data-scramble`, `data-marquee`, `data-throw-board`, `data-throwable`, `data-throw-reset`, `data-stamp`, `data-wipe`/`data-wipe-bar`, `data-terminal-block`/`data-terminal-line`.
 
 ### 4.2. Estilos Globales y Tailwind CSS v4 (`src/styles/global.css`)
 - Usa `@import "tailwindcss";` y `@custom-variant dark (&:where(.dark, .dark *));`.
@@ -106,9 +106,11 @@ Portfolio/
 - Control y anulación de animaciones mediante `:root[data-is-animating]`, `prefers-reduced-motion` y `:root[data-motion]`.
 
 ### 4.3. Páginas de Detalle de Proyectos (`src/pages/projects/`)
-- **Higinex (`higinex.astro`):** Caso de estudio sobre plataforma de e-commerce B2B de productos de aseo e higiene. Presenta stack, pilares comerciales, flujo de despacho y catálogo con precios negociados.
-- **ESP Contrata (`esp-contrata.astro`):** Caso de estudio sobre sistema institucional de contratación pública colombiana (gestión de terceros, CDP presupuestal, expedientes contractuales, resguardo en AWS S3 y logs de auditoría multi-tenant).
-- **Guardrail API (`guardrail-api.astro`):** Caso de estudio sobre herramienta CLI y paquete npm para auditoría de seguridad en APIs modernas mediante análisis estático de contratos OpenAPI y probes dinámicos (DAST) con reportes SARIF 2.1.0 para CI/CD.
+Cada caso de estudio tiene identidad visual propia (paleta local en un `<style>` de la página, sin tocar `global.css`) y un efecto de firma en el motor GSAP. No unificarlas en una plantilla común.
+
+- **Higinex (`higinex.astro`):** Identidad de etiqueta de producto industrial con barrido tipo limpiavidrios (`wipe.ts`). Caso de estudio sobre plataforma de e-commerce B2B de productos de aseo e higiene. Presenta stack, pilares comerciales, flujo de despacho y catálogo con precios negociados.
+- **ESP Contrata (`esp-contrata.astro`):** Identidad de expediente oficial con folios y sello que cae con rebote (`stamp.ts`). Caso de estudio sobre sistema institucional de contratación pública colombiana (gestión de terceros, CDP presupuestal, expedientes contractuales, resguardo en AWS S3 y logs de auditoría multi-tenant).
+- **Guardrail API (`guardrail-api.astro`):** Identidad de sesión de terminal con líneas que se imprimen al hacer scroll (`terminal.ts`). Caso de estudio sobre herramienta CLI y paquete npm para auditoría de seguridad en APIs modernas mediante análisis estático de contratos OpenAPI y probes dinámicos (DAST) con reportes SARIF 2.1.0 para CI/CD.
 
 ### 4.4. Componentes y UI
 - **`theme-toggle.astro`:** Interruptor industrial que desencadena `document.startViewTransition()` calculando el radio del círculo con `Math.hypot` desde la posición del clic del cursor.
