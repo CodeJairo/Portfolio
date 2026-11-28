@@ -1,0 +1,421 @@
+---
+/**
+ * Caso de estudio Guardrail API (identidad "sesión de terminal"), compartido por
+ * /projects/guardrail-api y /en/projects/guardrail-api. Texto en src/i18n/projects/guardrail-api.ts.
+ */
+import Layout from "../../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import MagneticButton from "../../magnetic-button.astro";
+import Prompt from "./prompt.astro";
+import OutputBlock from "./output-block.astro";
+import SeverityBadge from "./severity-badge.astro";
+import type { Severity } from "./severity";
+import guardrailPreview from "../../../assets/guardrail/guardrail-preview.svg";
+import { getGuardrailContent } from "../../../i18n/projects/guardrail-api";
+import { getLangFromUrl, localizeExistingPath, localizePath } from "../../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const c = getGuardrailContent(lang);
+
+const GITHUB_REPO_URL = "https://github.com/CodeJairo/guardrail-api";
+
+const metricValues = ["<300ms", "SARIF 2.1.0", "100%", "Vitest"];
+const metrics = metricValues.map((value, i) => ({ value, ...c.metrics.rows[i] }));
+
+const engineTiers = ["SAST", "DAST", "CI/CD"];
+const enginePillars = c.engine.pillars.map((pillar, i) => ({
+  step: String(i + 1).padStart(2, "0"),
+  tier: engineTiers[i],
+  ...pillar,
+}));
+
+const owaspRuleIds: Array<{ id: string; name: string; severity: Severity }> = [
+  { id: "API1:2023", name: "Broken Object Level Authorization (BOLA)", severity: "CRITICAL" },
+  { id: "API2:2023", name: "Broken Authentication", severity: "CRITICAL" },
+  { id: "API7:2023", name: "Server-Side Request Forgery & Injections", severity: "HIGH" },
+  { id: "API8:2023", name: "Security Misconfiguration", severity: "MEDIUM" },
+];
+const owaspRules = owaspRuleIds.map((rule, i) => ({ ...rule, check: c.owasp.checks[i] }));
+
+const techNames = ["TypeScript 5.7", "Node.js (ESM)", "Commander.js", "Swagger Parser", "Axios", "Vitest", "SARIF 2.1.0", "cli-table3"];
+const techStack = techNames.map((name, i) => ({ name, ...c.stack.rows[i] }));
+
+// Severidad con la que cada categoría se reporta en la salida (umbral --fail-on high).
+const severityLegend: Array<{ level: Severity; effect: string }> = [
+  { level: "CRITICAL", effect: "≥ --fail-on high · exit code 1" },
+  { level: "HIGH", effect: "≥ --fail-on high · exit code 1" },
+  { level: "MEDIUM", effect: c.owasp.belowThreshold },
+  { level: "LOW", effect: c.owasp.belowThreshold },
+];
+
+// Mapa de cobertura OWASP API Security Top 10 (2023): categorías con reglas automatizadas.
+const OWASP_TOTAL = 10;
+const coveredIds = new Set(owaspRules.map((rule) => rule.id.split(":")[0]));
+const owaspMap = Array.from({ length: OWASP_TOTAL }, (_, i) => {
+  const code = `API${i + 1}`;
+  return { code, covered: coveredIds.has(code) };
+});
+const GAUGE_R = 52;
+const GAUGE_C = 2 * Math.PI * GAUGE_R;
+const GAUGE_SEG = GAUGE_C / OWASP_TOTAL;
+
+---
+
+
+<Layout
+  title={c.meta.title}
+  description={c.meta.description}
+  ogImage={guardrailPreview.src}
+  ogType="article"
+>
+  <div class="gr relative isolate overflow-hidden bg-(--gr-bg) font-(family-name:--gr-mono) text-(--gr-text)">
+    <div class="gr-crt pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+    <!-- ───────── Hero: prompt de la sesión ───────── -->
+    <section aria-labelledby="gr-title" class="px-4 pt-28 pb-14 md:px-8 md:pt-32 md:pb-20" data-terminal-block>
+      <div class="mx-auto max-w-6xl">
+        <div class="border-2 border-(--gr-rule) bg-(--gr-panel) shadow-[6px_6px_0_0_var(--gr-accent)]">
+          <div class="flex items-center gap-3 border-b-2 border-(--gr-rule) px-4 py-2 text-xs text-(--gr-muted)">
+            <span class="flex gap-1.5" aria-hidden="true">
+              <span class="h-3 w-3 rounded-full bg-(--gr-red)"></span>
+              <span class="h-3 w-3 rounded-full bg-(--gr-amber)"></span>
+              <span class="h-3 w-3 rounded-full bg-(--gr-accent)"></span>
+            </span>
+            <span class="truncate">guardrail-api — zsh — 80×24</span>
+          </div>
+
+          <div class="p-4 md:p-8">
+            <Prompt cmd="guardrail scan ./openapi.yaml --sarif" />
+
+            <h1 id="gr-title" class="mt-6 font-display text-[clamp(3.6rem,15vw,11.5rem)] leading-[0.82] text-(--gr-accent) uppercase" style="--wdth: 62; --wght: 900;">
+              <span class="block">Guardrail</span>
+              <span class="block">API<span class="gr-cursor ml-[0.08em] inline-block h-[0.78em] w-[0.42em] translate-y-[0.04em] bg-(--gr-accent) align-baseline" aria-hidden="true"></span></span>
+              <span class="mt-5 block font-(family-name:--gr-mono) text-[clamp(1.05rem,2.6vw,1.6rem)] leading-tight font-bold tracking-normal text-(--gr-text) normal-case">
+                <span class="text-(--gr-muted)" aria-hidden="true">// </span><span data-terminal-line>{c.hero.subtitle}</span>
+              </span>
+            </h1>
+
+            <ul class="mt-8 flex flex-wrap gap-2 text-xs md:text-sm" aria-label={c.hero.badgesLabel}>
+              {
+                c.hero.badges.map((badge) => (
+                  <li class="border-2 border-(--gr-rule) px-2 py-1">
+                    <span class="text-(--gr-accent)" aria-hidden="true">--</span>
+                    <span data-terminal-line>{badge}</span>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <p class="mt-8 max-w-[68ch] text-base leading-relaxed md:text-lg" data-terminal-line>
+              {c.hero.intro}
+            </p>
+
+            <div class="mt-10 flex flex-wrap items-stretch gap-4">
+              <MagneticButton href={GITHUB_REPO_URL} variant="acid" size="lg" external>
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
+                {c.hero.repoCta}
+              </MagneticButton>
+              <p class="inline-flex max-w-full items-center gap-3 border-2 border-(--gr-accent) bg-(--gr-bg) px-5 py-4 text-base" aria-label={c.hero.installLabel}>
+                <span class="font-bold text-(--gr-accent)" aria-hidden="true">$</span>
+                <code class="break-all">pnpm link --global</code>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Métricas: tabla resumen ───────── -->
+    <OutputBlock id="gr-metrics" title={c.metrics.title} cmd="guardrail scan --summary">
+      <div class="overflow-x-auto border-2 border-(--gr-rule)">
+        <table class="w-full min-w-[34rem] border-collapse text-left text-sm md:text-base">
+          <caption class="sr-only">{c.metrics.caption}</caption>
+          <thead>
+            <tr class="border-b-2 border-(--gr-rule) text-xs tracking-widest text-(--gr-muted) uppercase">
+              {c.metrics.headers.map((header) => <th scope="col" class="px-4 py-3 font-bold">{header}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              metrics.map((m) => (
+                <tr class="border-b border-dashed border-(--gr-rule) last:border-b-0">
+                  <th scope="row" class="px-4 py-3 font-bold"><span data-terminal-line>{m.label}</span></th>
+                  <td class="px-4 py-3 text-lg font-bold whitespace-nowrap text-(--gr-accent) md:text-xl"><span data-terminal-line>{m.value}</span></td>
+                  <td class="px-4 py-3 text-(--gr-muted)"><span data-terminal-line>{m.detail}</span></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-(--gr-muted) md:hidden" aria-hidden="true">{c.metrics.swipeHint}</p>
+    </OutputBlock>
+
+    <!-- ───────── Captura ───────── -->
+    <OutputBlock id="gr-preview" title={c.preview.title} cmd="guardrail scan ./openapi.yaml --format table">
+      <figure data-tilt="0.6" class="mx-auto max-w-5xl border-2 border-(--gr-rule) bg-[#0B0F0C] shadow-[6px_6px_0_0_var(--gr-accent)]">
+        <figcaption class="flex items-center justify-between gap-3 border-b-2 border-(--gr-rule) px-4 py-2 text-xs text-[#8FD9AE]">
+          <span>screenshot.svg</span>
+          <span class="text-[#39FF88]">● stdout</span>
+        </figcaption>
+        <div data-depth="30">
+          <Image
+            src={guardrailPreview}
+            alt={c.preview.alt}
+            class="h-auto w-full"
+          />
+        </div>
+      </figure>
+    </OutputBlock>
+
+    <!-- ───────── Motor: progreso del escaneo ───────── -->
+    <OutputBlock
+      id="gr-engine"
+      title={c.engine.title}
+      intro={c.engine.intro}
+      cmd="guardrail scan ./openapi.yaml --verbose"
+    >
+      <ol class="grid gap-8">
+        {
+          enginePillars.map((p) => (
+            <li>
+              <div class="flex flex-wrap items-baseline gap-2 text-sm sm:flex-nowrap md:gap-3 md:text-lg">
+                <span class="shrink-0 text-(--gr-muted)" aria-hidden="true">[{p.step}/{String(enginePillars.length).padStart(2, "0")}]</span>
+                <span class="shrink-0 bg-(--gr-accent) px-1.5 font-bold text-(--gr-bg)" data-terminal-line>{p.tier}</span>
+                <h3 class="min-w-0 font-bold" data-terminal-line>{p.title}</h3>
+                <span class="hidden min-w-6 flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-(--gr-muted) sm:block" aria-hidden="true"></span>
+                <span class="shrink-0 font-bold text-(--gr-accent)" data-terminal-badge>OK</span>
+              </div>
+              <div class="mt-3 border-l-2 border-(--gr-rule) pl-4 md:ml-16">
+                <p class="text-sm text-(--gr-amber-ink)"><span aria-hidden="true">↳ </span><span data-terminal-line>{p.tech}</span></p>
+                <p class="mt-2 max-w-[75ch] leading-relaxed" data-terminal-line>{p.desc}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-10 text-sm text-(--gr-muted)">
+        <span aria-hidden="true">✔ </span><span data-terminal-line>{c.engine.completed(enginePillars.length)}</span>
+      </p>
+    </OutputBlock>
+
+    <!-- ───────── OWASP: hallazgos con severidad ───────── -->
+    <OutputBlock id="gr-owasp" title={c.owasp.title} cmd="guardrail rules --owasp --fail-on high">
+      <p class="mb-8 inline-block border-2 border-(--gr-accent) px-3 py-1 font-bold text-(--gr-accent)">
+        <span aria-hidden="true">▸ </span><span data-terminal-line>{c.owasp.sarif}</span>
+      </p>
+
+      <div class="grid gap-10 lg:grid-cols-[1fr_17rem]">
+        <ul class="grid gap-5" aria-label={c.owasp.rulesLabel}>
+          {
+            owaspRules.map((rule) => (
+              <li class="border-2 border-(--gr-rule) bg-(--gr-panel) p-4 md:p-5">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <SeverityBadge level={rule.severity} />
+                  <span class="font-bold text-(--gr-accent)" data-terminal-line>{rule.id}</span>
+                  <span class="min-w-0 text-base font-bold md:text-lg" data-terminal-line>{rule.name}</span>
+                </p>
+                <p class="mt-3 flex gap-2 text-sm leading-relaxed md:text-base">
+                  <span class="shrink-0 text-(--gr-muted)" aria-hidden="true">└─</span>
+                  <span data-terminal-line>{rule.check}</span>
+                </p>
+                <p class="mt-2 text-sm font-bold text-(--gr-accent)">
+                  <span aria-hidden="true">✓ </span><span data-terminal-line>{c.owasp.automated}</span>
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <aside aria-labelledby="gr-gauge-title" class="self-start border-2 border-(--gr-rule) bg-(--gr-panel) p-5">
+          <h3 id="gr-gauge-title" class="text-xs tracking-widest text-(--gr-muted) uppercase">{c.owasp.mapTitle}</h3>
+          <figure class="mt-4">
+            <div class="relative mx-auto aspect-square w-44">
+              <svg viewBox="0 0 128 128" class="h-full w-full -rotate-90" aria-hidden="true">
+                {
+                  owaspMap.map((seg, i) => (
+                    <circle
+                      cx="64"
+                      cy="64"
+                      r={GAUGE_R}
+                      fill="none"
+                      stroke-width="12"
+                      class={seg.covered ? "stroke-(--gr-accent)" : "stroke-(--gr-rule)"}
+                      stroke-dasharray={`${(GAUGE_SEG - 3).toFixed(2)} ${(GAUGE_C - GAUGE_SEG + 3).toFixed(2)}`}
+                      stroke-dashoffset={(-i * GAUGE_SEG).toFixed(2)}
+                    />
+                  ))
+                }
+              </svg>
+              <p class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-display text-5xl leading-none text-(--gr-accent)" style="--wdth: 62; --wght: 900;">{owaspRules.length}/{OWASP_TOTAL}</span>
+                <span class="mt-1 text-[0.65rem] tracking-widest text-(--gr-muted) uppercase">{c.owasp.categories}</span>
+              </p>
+            </div>
+            <figcaption class="mt-4 text-center text-sm leading-snug">
+              {c.owasp.mapCaption(owaspRules.length, OWASP_TOTAL)}
+            </figcaption>
+          </figure>
+          <ul class="mt-5 grid grid-cols-5 gap-1.5 text-center text-[0.7rem]" aria-label={c.owasp.mapLabel}>
+            {
+              owaspMap.map((seg) => (
+                <li
+                  class:list={[
+                    "border-2 py-1 font-bold",
+                    seg.covered ? "border-(--gr-accent) bg-(--gr-accent) text-(--gr-bg)" : "border-(--gr-rule) text-(--gr-muted)",
+                  ]}
+                >
+                  {seg.code}
+                  <span class="sr-only">{seg.covered ? c.owasp.covered : c.owasp.uncovered}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <h3 class="mt-6 text-xs tracking-widest text-(--gr-muted) uppercase">{c.owasp.severityTitle}</h3>
+          <dl class="mt-3 grid gap-2 text-xs">
+            {
+              severityLegend.map((s) => (
+                <div class="flex flex-wrap items-center gap-2">
+                  <dt><SeverityBadge level={s.level} animate={false} /></dt>
+                  <dd class="text-(--gr-muted)">{s.effect}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </aside>
+      </div>
+    </OutputBlock>
+
+    <!-- ───────── Stack: dependencias ───────── -->
+    <OutputBlock id="gr-stack" title={c.stack.title} cmd="cat package.json | jq .stack">
+      <div class="overflow-x-auto border-2 border-(--gr-rule) bg-(--gr-panel) p-4 text-sm md:p-6 md:text-base">
+        <p class="text-(--gr-muted)" aria-hidden="true">{"{"}</p>
+        <dl class="grid gap-3 py-2 pl-4 md:gap-2 md:pl-6">
+          {
+            techStack.map((t, i) => (
+              <div class="flex flex-wrap items-baseline gap-x-2">
+                <dt class="text-(--gr-accent)">
+                  <span aria-hidden="true">"</span><span data-terminal-line>{t.name}</span><span aria-hidden="true">":</span>
+                </dt>
+                <dd class="text-(--gr-amber-ink)">
+                  <span aria-hidden="true">"</span><span data-terminal-line>{t.category}</span><span aria-hidden="true">"{i < techStack.length - 1 ? "," : ""}</span>
+                </dd>
+                <dd class="basis-full text-(--gr-muted) md:basis-auto">
+                  <span aria-hidden="true">// </span><span data-terminal-line>{t.detail}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="text-(--gr-muted)" aria-hidden="true">{"}"}</p>
+      </div>
+    </OutputBlock>
+
+    <!-- ───────── Navegación ───────── -->
+    <nav aria-label={c.closing.navLabel} class="border-t-2 border-dashed border-(--gr-rule) px-4 py-14 md:px-8 md:py-20" data-terminal-block>
+      <div class="mx-auto max-w-6xl">
+        <p class="text-sm text-(--gr-muted)"><span aria-hidden="true"># </span><span data-terminal-line>{c.closing.next}</span></p>
+        <a
+          href={localizeExistingPath("/projects/higinex", lang)}
+          class="group mt-4 block border-2 border-(--gr-accent) p-5 transition-colors duration-150 hover:bg-(--gr-accent) hover:text-(--gr-bg) focus-visible:bg-(--gr-accent) focus-visible:text-(--gr-bg) md:p-8"
+        >
+          <span class="block text-sm md:text-base">
+            <span class="text-(--gr-muted) group-hover:text-(--gr-bg)" aria-hidden="true">~/guardrail-api $ </span><span data-terminal-line>cd ../higinex</span>
+          </span>
+          <span class="mt-3 block font-display text-[clamp(3rem,12vw,8rem)] leading-[0.85] uppercase" style="--wdth: 62; --wght: 900;">
+            Higinex<span class="inline-block transition-transform duration-150 group-hover:translate-x-2" aria-hidden="true">&nbsp;→</span>
+          </span>
+        </a>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <MagneticButton href={localizePath("/#proyectos", lang)} variant="outline">
+            <span aria-hidden="true">$</span> {c.closing.backCmd}
+            <span class="sr-only">{c.closing.backSr}</span>
+          </MagneticButton>
+          <p class="text-sm text-(--gr-muted)">
+            <span aria-hidden="true">~/guardrail-api $ </span><span class="gr-cursor inline-block h-[1.1em] w-[0.6em] translate-y-[0.2em] bg-(--gr-accent)" aria-hidden="true"></span>
+            <span class="sr-only">{c.closing.endSr}</span>
+          </p>
+        </div>
+      </div>
+    </nav>
+  </div>
+</Layout>
+
+<style>
+  .gr {
+    --gr-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+    --gr-red: #ff3b3b;
+    --gr-amber: #ffb020;
+    /* Light: reporte impreso (papel con tinta verde oscura) */
+    --gr-bg: #f2f5f0;
+    --gr-panel: #e8eee6;
+    --gr-text: #10301c;
+    --gr-accent: #0a6b34;
+    --gr-muted: #4b6b56;
+    --gr-rule: #8fb39b;
+    --gr-amber-ink: #8a5600;
+  }
+
+  /* Dark: fósforo sobre CRT */
+  :global(.dark) .gr {
+    --gr-bg: #0b0f0c;
+    --gr-panel: #0f1611;
+    --gr-text: #c9f5d9;
+    --gr-accent: #39ff88;
+    --gr-muted: #6fa884;
+    --gr-rule: #1f5c38;
+    --gr-amber-ink: #ffb020;
+  }
+
+  .gr ::selection {
+    background: var(--gr-accent);
+    color: var(--gr-bg);
+  }
+
+  .gr :global(:focus-visible) {
+    outline-color: var(--gr-accent);
+  }
+
+  /* Papel pijama de impresora (light) */
+  .gr-crt {
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 48px,
+      rgb(10 107 52 / 0.05) 48px 96px
+    );
+  }
+
+  /* Scanlines + viñeta CRT (dark) */
+  :global(.dark) .gr-crt {
+    background:
+      repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.28) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, rgb(57 255 136 / 0.06), transparent 70%);
+  }
+
+  :global(.dark) .gr h1 {
+    text-shadow: 0 0 24px rgb(57 255 136 / 0.35);
+  }
+
+  .gr-cursor {
+    animation: gr-blink 1.05s steps(1) infinite;
+  }
+
+  @keyframes gr-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gr-cursor {
+      animation: none;
+    }
+  }
+
+  :global(:root[data-reduced-motion]) .gr-cursor {
+    animation: none;
+  }
+</style>
