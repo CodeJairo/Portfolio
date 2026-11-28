@@ -44,6 +44,7 @@ Portfolio/
 │   │   ├── profile.png      # Foto de perfil del hero
 │   │   └── background.svg
 │   ├── components/          # Componentes Astro reutilizables
+│   │   ├── current-role.astro # Experiencia en curso (práctica profesional), solo texto por confidencialidad
 │   │   ├── card.astro       # Tarjeta de proyecto con tilt 3D y enlace real estirado
 │   │   ├── kinetic-heading.astro # Titular gigante cinético ([data-kinetic])
 │   │   ├── magnetic-button.astro # CTA magnético con rebote CustomBounce ([data-magnetic])

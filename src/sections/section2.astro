@@ -1,5 +1,6 @@
 ---
 import Card from "../components/card.astro";
+import CurrentRole from "../components/current-role.astro";
 import KineticHeading from "../components/kinetic-heading.astro";
 import MagneticButton from "../components/magnetic-button.astro";
 import higinexPreview from "../assets/higinex/higinex-preview.png";
@@ -70,7 +71,7 @@ const groups = [
   {
     id: "experiencia",
     heading: ["Experiencia"],
-    intro: "Proyectos y soluciones web desarrollados de forma freelance para clientes reales.",
+    intro: "Mi práctica profesional en curso y los proyectos freelance que he desarrollado para clientes reales.",
     items: experience,
     tone: "bg-concrete dark:bg-ink",
   },
@@ -93,6 +94,7 @@ const groups = [
       </div>
 
       <div class="mt-16 space-y-24 px-4 md:px-8">
+        {group.id === "experiencia" && <CurrentRole />}
         {group.items.map((item, index) => (
           <article class:list={["flex flex-col items-center gap-12 lg:gap-16", index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"]}>
             <div class="w-full lg:w-1/2" data-reveal>
