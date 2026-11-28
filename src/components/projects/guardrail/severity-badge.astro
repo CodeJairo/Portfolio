@@ -1,0 +1,31 @@
+---
+import type { Severity } from "./severity";
+
+/**
+ * Insignia de severidad estilo salida de consola (CRITICAL / HIGH / MEDIUM / LOW).
+ * Los colores salen de las variables locales definidas en la página de Guardrail API.
+ */
+interface Props {
+  level: Severity;
+  animate?: boolean;
+}
+
+const { level, animate = true } = Astro.props;
+
+const tones: Record<Severity, string> = {
+  CRITICAL: "bg-(--gr-red) text-[#0B0F0C] border-(--gr-red)",
+  HIGH: "bg-(--gr-amber) text-[#0B0F0C] border-(--gr-amber)",
+  MEDIUM: "bg-transparent text-(--gr-amber-ink) border-(--gr-amber)",
+  LOW: "bg-transparent text-(--gr-accent) border-(--gr-accent)",
+};
+---
+
+<span
+  class:list={[
+    "inline-block shrink-0 border-2 px-1.5 py-px text-center font-(family-name:--gr-mono) text-xs leading-5 font-bold tracking-wider",
+    tones[level],
+  ]}
+  data-terminal-badge={animate ? "" : undefined}
+>
+  [{level}]
+</span>

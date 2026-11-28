@@ -1,0 +1,19 @@
+---
+/**
+ * Línea de comando de la sesión de terminal de Guardrail API.
+ * El comando es un nodo de texto plano para que motion/terminal.ts pueda imprimirlo con ScrambleText.
+ */
+interface Props {
+  cmd: string;
+  cwd?: string;
+  class?: string;
+}
+
+const { cmd, cwd = "~/guardrail-api", class: className = "" } = Astro.props;
+---
+
+<p class:list={["flex flex-wrap items-baseline gap-x-2 font-(family-name:--gr-mono) text-sm md:text-base", className]}>
+  <span class="text-(--gr-muted)" aria-hidden="true">{cwd}</span>
+  <span class="font-bold text-(--gr-accent)" aria-hidden="true">$</span>
+  <code class="min-w-0 break-all text-(--gr-text)" data-terminal-line>{cmd}</code>
+</p>

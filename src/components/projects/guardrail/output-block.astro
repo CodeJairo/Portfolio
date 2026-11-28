@@ -1,0 +1,29 @@
+---
+import Prompt from "./prompt.astro";
+
+/**
+ * Bloque de salida de la sesión: comentario-título (h2), comando y su salida.
+ * [data-terminal-block] agrupa las líneas que se imprimen juntas al entrar en viewport.
+ */
+interface Props {
+  id: string;
+  title: string;
+  cmd: string;
+  intro?: string;
+}
+
+const { id, title, cmd, intro } = Astro.props;
+---
+
+<section aria-labelledby={id} class="border-t-2 border-dashed border-(--gr-rule) px-4 py-14 md:px-8 md:py-20" data-terminal-block>
+  <div class="mx-auto max-w-6xl">
+    <h2 id={id} class="font-(family-name:--gr-mono) text-xl leading-snug font-bold text-(--gr-accent) md:text-3xl">
+      <span class="text-(--gr-muted)" aria-hidden="true"># </span><span data-terminal-line>{title}</span>
+    </h2>
+    {intro && <p class="mt-3 max-w-[70ch] font-(family-name:--gr-mono) text-sm leading-relaxed text-(--gr-muted) md:text-base">// {intro}</p>}
+    <Prompt cmd={cmd} class="mt-6" />
+    <div class="mt-6">
+      <slot />
+    </div>
+  </div>
+</section>
