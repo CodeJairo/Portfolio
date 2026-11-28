@@ -4,6 +4,8 @@ import Footer from "../components/footer.astro";
 import ModalButton from "../components/modal-button.astro";
 import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
+import { defaultLang, hreflangs, ogLocales } from "../i18n/ui";
+import { getAlternates, getLangFromUrl, useTranslations } from "../i18n/utils";
 
 interface Props {
   title?: string;
@@ -12,9 +14,12 @@ interface Props {
   ogType?: string;
 }
 
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
 const {
-  title = "Codejairo - Portfolio",
-  description = "Portafolio profesional de Jairo Herrera, ingeniero de software full-stack especializado en interfaces web reactivas, arquitecturas backend escalables, sistemas distribuidos y seguridad.",
+  title = t("meta.title"),
+  description = t("meta.description"),
   ogImage = "/profile.png",
   ogType = "website",
 } = Astro.props;
@@ -24,10 +29,29 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const socialImageUrl = ogImage.startsWith("http")
   ? ogImage
   : new URL(ogImage, siteUrl).href;
+
+// hreflang: solo se anuncian las traducciones que existen de verdad.
+const alternates = getAlternates(Astro.url).map(({ lang: altLang, path }) => ({
+  lang: altLang,
+  href: new URL(path, siteUrl).href,
+}));
+const hasAlternates = alternates.length > 1;
+const xDefault = alternates.find((alt) => alt.lang === defaultLang);
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Jairo Herrera",
+  url: siteUrl,
+  sameAs: ["https://github.com/codejairo", "https://www.linkedin.com/in/codejairo/"],
+  jobTitle: t("meta.jobTitle"),
+  description: t("meta.personDescription"),
+  knowsLanguage: ["es", "en"],
+};
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={hreflangs[lang]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,12 +68,21 @@ const socialImageUrl = ogImage.startsWith("http")
     <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="Jairo Herrera, codejairo, ingeniero de software, desarrollador full stack, Astro, Angular, React, FastAPI, NestJS, PostgreSQL, Medellín, Guardrail API, ESP Contrata, Higinex"
+      content={t("meta.keywords")}
     />
     <meta name="author" content="Jairo Herrera" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href={canonicalUrl} />
+
+    {/* Versiones por idioma (hreflang recíproco + x-default) */}
+    {
+      hasAlternates &&
+        alternates.map((alt) => (
+          <link rel="alternate" hreflang={hreflangs[alt.lang]} href={alt.href} />
+        ))
+    }
+    {hasAlternates && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
 
     <!-- Open Graph / Redes Sociales (LinkedIn, Facebook, WhatsApp) -->
     <meta property="og:type" content={ogType} />
@@ -58,6 +91,13 @@ const socialImageUrl = ogImage.startsWith("http")
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    {
+      hasAlternates &&
+        alternates
+          .filter((alt) => alt.lang !== lang)
+          .map((alt) => <meta property="og:locale:alternate" content={ogLocales[alt.lang]} />)
+    }
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -75,20 +115,7 @@ const socialImageUrl = ogImage.startsWith("http")
       src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
       defer></script>
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Jairo Herrera",
-        "url": "https://codejairo.netlify.app",
-        "sameAs": [
-          "https://github.com/codejairo",
-          "https://www.linkedin.com/in/codejairo/"
-        ],
-        "jobTitle": "Ingeniero de Software Full-Stack",
-        "description": "Portafolio de Jairo Herrera, ingeniero de software full-stack especializado en interfaces web reactivas, arquitecturas backend escalables, sistemas distribuidos y seguridad."
-      }
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
     <!-- Script Anti-FOUC para Tema y Soporte de Transiciones SPA -->
     <script is:inline>

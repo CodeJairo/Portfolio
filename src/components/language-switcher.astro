@@ -1,0 +1,61 @@
+---
+import { hreflangs, languages, type Lang } from "../i18n/ui";
+import { getAlternates, getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+const alternates = new Map(getAlternates(Astro.url).map(({ lang, path }) => [lang, path]));
+const langs = Object.keys(languages) as Lang[];
+// Selector de idioma: enlaza a la MISMA página en el otro idioma.
+// Texto en lugar de banderas (las banderas representan países, no idiomas).
+// Si la traducción aún no existe, el idioma se muestra deshabilitado.
+const segment =
+  "inline-flex min-w-9 items-center justify-center px-2 py-1 text-sm font-bold uppercase leading-none md:text-base";
+---
+
+<nav aria-label={t("lang.switcherLabel")}>
+  <ul class="flex border-2 border-ink dark:border-bone">
+    {
+      langs.map((lang, i) => {
+        const isCurrent = lang === currentLang;
+        const href = alternates.get(lang);
+        const divider = i > 0 ? "border-l-2 border-ink dark:border-bone" : "";
+        return (
+          <li class={divider}>
+            {isCurrent ? (
+              <span
+                aria-current="page"
+                lang={hreflangs[lang]}
+                title={languages[lang]}
+                class:list={[segment, "bg-ink text-acid dark:bg-acid dark:text-ink"]}
+              >
+                {lang}
+              </span>
+            ) : href ? (
+              <a
+                href={href}
+                hreflang={hreflangs[lang]}
+                lang={hreflangs[lang]}
+                aria-label={useTranslations(lang)("lang.switchTo")}
+                title={languages[lang]}
+                data-magnetic="0.2"
+                class:list={[segment, "hover:bg-acid hover:text-ink"]}
+              >
+                <span data-magnetic-inner class="inline-block">{lang}</span>
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                title={t("lang.unavailable")}
+                class:list={[segment, "cursor-not-allowed opacity-40"]}
+              >
+                <span aria-hidden="true">{lang}</span>
+                <span class="sr-only">{t("lang.unavailable")}</span>
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
