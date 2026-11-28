@@ -32,12 +32,12 @@ const enginePillars = c.engine.pillars.map((pillar, i) => ({
 const owaspRuleIds: Array<{ id: string; name: string; severity: Severity }> = [
   { id: "API1:2023", name: "Broken Object Level Authorization (BOLA)", severity: "CRITICAL" },
   { id: "API2:2023", name: "Broken Authentication", severity: "CRITICAL" },
-  { id: "API7:2023", name: "Server-Side Request Forgery & Injections", severity: "HIGH" },
-  { id: "API8:2023", name: "Security Misconfiguration", severity: "MEDIUM" },
+  { id: "API7:2023", name: "Server Side Request Forgery (SSRF)", severity: "MEDIUM" },
+  { id: "API8:2023", name: "Security Misconfiguration", severity: "HIGH" },
 ];
 const owaspRules = owaspRuleIds.map((rule, i) => ({ ...rule, check: c.owasp.checks[i] }));
 
-const techNames = ["TypeScript 5.7", "Node.js (ESM)", "Commander.js", "Swagger Parser", "Axios", "Vitest", "SARIF 2.1.0", "cli-table3"];
+const techNames = ["TypeScript 5.7", "Node.js 20+ (ESM)", "Commander.js", "Swagger Parser", "fetch (Node.js)", "Vitest", "SARIF 2.1.0", "cli-table3"];
 const techStack = techNames.map((name, i) => ({ name, ...c.stack.rows[i] }));
 
 // Severidad con la que cada categoría se reporta en la salida (umbral --fail-on high).
@@ -48,9 +48,11 @@ const severityLegend: Array<{ level: Severity; effect: string }> = [
   { level: "LOW", effect: c.owasp.belowThreshold },
 ];
 
-// Mapa de cobertura OWASP API Security Top 10 (2023): categorías con reglas automatizadas.
+// Mapa de cobertura OWASP API Security Top 10 (2023): categorías con al menos una regla
+// según la tabla "OWASP API Top 10 coverage" del README de guardrail-api (v2.1.0).
+// Sin cubrir: API6 (lógica de negocio) y API10 (depende del código del servidor).
 const OWASP_TOTAL = 10;
-const coveredIds = new Set(owaspRules.map((rule) => rule.id.split(":")[0]));
+const coveredIds = new Set(["API1", "API2", "API3", "API4", "API5", "API7", "API8", "API9"]);
 const owaspMap = Array.from({ length: OWASP_TOTAL }, (_, i) => {
   const code = `API${i + 1}`;
   return { code, covered: coveredIds.has(code) };
@@ -85,7 +87,7 @@ const GAUGE_SEG = GAUGE_C / OWASP_TOTAL;
           </div>
 
           <div class="p-4 md:p-8">
-            <Prompt cmd="guardrail scan ./openapi.yaml --sarif" />
+            <Prompt cmd="guardrail-api audit --spec ./openapi.yaml --format sarif" />
 
             <h1 id="gr-title" class="mt-6 font-display text-[clamp(3.6rem,15vw,11.5rem)] leading-[0.82] text-(--gr-accent) uppercase" style="--wdth: 62; --wght: 900;">
               <span class="block">Guardrail</span>
@@ -119,7 +121,7 @@ const GAUGE_SEG = GAUGE_C / OWASP_TOTAL;
               </MagneticButton>
               <p class="inline-flex max-w-full items-center gap-3 border-2 border-(--gr-accent) bg-(--gr-bg) px-5 py-4 text-base" aria-label={c.hero.installLabel}>
                 <span class="font-bold text-(--gr-accent)" aria-hidden="true">$</span>
-                <code class="break-all">pnpm link --global</code>
+                <code class="break-all">pnpm add -D guardrail-api</code>
               </p>
             </div>
           </div>
@@ -128,7 +130,7 @@ const GAUGE_SEG = GAUGE_C / OWASP_TOTAL;
     </section>
 
     <!-- ───────── Métricas: tabla resumen ───────── -->
-    <OutputBlock id="gr-metrics" title={c.metrics.title} cmd="guardrail scan --summary">
+    <OutputBlock id="gr-metrics" title={c.metrics.title} cmd="guardrail-api audit --spec ./openapi.yaml --static-only">
       <div class="overflow-x-auto border-2 border-(--gr-rule)">
         <table class="w-full min-w-[34rem] border-collapse text-left text-sm md:text-base">
           <caption class="sr-only">{c.metrics.caption}</caption>
@@ -154,7 +156,7 @@ const GAUGE_SEG = GAUGE_C / OWASP_TOTAL;
     </OutputBlock>
 
     <!-- ───────── Captura ───────── -->
-    <OutputBlock id="gr-preview" title={c.preview.title} cmd="guardrail scan ./openapi.yaml --format table">
+    <OutputBlock id="gr-preview" title={c.preview.title} cmd="guardrail-api audit --spec ./openapi.yaml --target https://api.prod.local --fail-on high">
       <figure data-tilt="0.6" class="mx-auto max-w-5xl border-2 border-(--gr-rule) bg-[#0B0F0C] shadow-[6px_6px_0_0_var(--gr-accent)]">
         <figcaption class="flex items-center justify-between gap-3 border-b-2 border-(--gr-rule) px-4 py-2 text-xs text-[#8FD9AE]">
           <span>screenshot.svg</span>
@@ -175,7 +177,7 @@ const GAUGE_SEG = GAUGE_C / OWASP_TOTAL;
       id="gr-engine"
       title={c.engine.title}
       intro={c.engine.intro}
-      cmd="guardrail scan ./openapi.yaml --verbose"
+      cmd="guardrail-api audit --spec ./openapi.yaml --target http://localhost:3000"
     >
       <ol class="grid gap-8">
         {
@@ -202,7 +204,7 @@ const GAUGE_SEG = GAUGE_C / OWASP_TOTAL;
     </OutputBlock>
 
     <!-- ───────── OWASP: hallazgos con severidad ───────── -->
-    <OutputBlock id="gr-owasp" title={c.owasp.title} cmd="guardrail rules --owasp --fail-on high">
+    <OutputBlock id="gr-owasp" title={c.owasp.title} cmd="guardrail-api audit --spec ./openapi.yaml --fail-on high">
       <p class="mb-8 inline-block border-2 border-(--gr-accent) px-3 py-1 font-bold text-(--gr-accent)">
         <span aria-hidden="true">▸ </span><span data-terminal-line>{c.owasp.sarif}</span>
       </p>
@@ -250,12 +252,12 @@ const GAUGE_SEG = GAUGE_C / OWASP_TOTAL;
                 }
               </svg>
               <p class="absolute inset-0 flex flex-col items-center justify-center">
-                <span class="font-display text-5xl leading-none text-(--gr-accent)" style="--wdth: 62; --wght: 900;">{owaspRules.length}/{OWASP_TOTAL}</span>
+                <span class="font-display text-5xl leading-none text-(--gr-accent)" style="--wdth: 62; --wght: 900;">{coveredIds.size}/{OWASP_TOTAL}</span>
                 <span class="mt-1 text-[0.65rem] tracking-widest text-(--gr-muted) uppercase">{c.owasp.categories}</span>
               </p>
             </div>
             <figcaption class="mt-4 text-center text-sm leading-snug">
-              {c.owasp.mapCaption(owaspRules.length, OWASP_TOTAL)}
+              {c.owasp.mapCaption(coveredIds.size, OWASP_TOTAL)}
             </figcaption>
           </figure>
           <ul class="mt-5 grid grid-cols-5 gap-1.5 text-center text-[0.7rem]" aria-label={c.owasp.mapLabel}>
@@ -290,7 +292,7 @@ const GAUGE_SEG = GAUGE_C / OWASP_TOTAL;
     </OutputBlock>
 
     <!-- ───────── Stack: dependencias ───────── -->
-    <OutputBlock id="gr-stack" title={c.stack.title} cmd="cat package.json | jq .stack">
+    <OutputBlock id="gr-stack" title={c.stack.title} cmd="cat package.json | jq .dependencies">
       <div class="overflow-x-auto border-2 border-(--gr-rule) bg-(--gr-panel) p-4 text-sm md:p-6 md:text-base">
         <p class="text-(--gr-muted)" aria-hidden="true">{"{"}</p>
         <dl class="grid gap-3 py-2 pl-4 md:gap-2 md:pl-6">
