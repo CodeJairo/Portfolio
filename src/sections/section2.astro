@@ -4,7 +4,7 @@ import CurrentRole from "../components/current-role.astro";
 import KineticHeading from "../components/kinetic-heading.astro";
 import MagneticButton from "../components/magnetic-button.astro";
 import higinexPreview from "../assets/higinex/higinex-preview.png";
-import pleromaPreview from "../assets/pleroma/pleroma-preview.png";
+import espContrataPreview from "../assets/esp-contrata/esp-contrata-preview.png";
 import guardrailPreview from "../assets/guardrail/guardrail-preview.svg";
 import { getHomeContent } from "../i18n/home";
 import { getLangFromUrl, localizeExistingPath, useTranslations } from "../i18n/utils";
@@ -20,7 +20,7 @@ const experience = [
     title: "ESP Contrata",
     body: espContrata.body,
     card: {
-      img: pleromaPreview,
+      img: espContrataPreview,
       ...espContrata.card,
       techs: [
         { name: "Angular 21", url: "https://angular.dev/" },

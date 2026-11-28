@@ -12,13 +12,13 @@ import Field from "./field.astro";
 import MarginNote from "./margin-note.astro";
 import { getEspContent } from "../../../i18n/projects/esp-contrata";
 import { getLangFromUrl, localizeExistingPath, localizePath } from "../../../i18n/utils";
-import loginImage from "../../../assets/pleroma/login.png";
-import contractorFormImage from "../../../assets/pleroma/contractor-form.png";
-import cdpCreationImage from "../../../assets/pleroma/cdp-creation.png";
-import masterInfoImage from "../../../assets/pleroma/master-info.png";
-import auditsLogImage from "../../../assets/pleroma/audits-log.png";
-import adminPanelImage from "../../../assets/pleroma/admin-panel.png";
-import pleromaPreview from "../../../assets/pleroma/pleroma-preview.png";
+import loginImage from "../../../assets/esp-contrata/login.png";
+import contractorFormImage from "../../../assets/esp-contrata/contractor-form.png";
+import cdpCreationImage from "../../../assets/esp-contrata/cdp-creation.png";
+import masterInfoImage from "../../../assets/esp-contrata/master-info.png";
+import auditsLogImage from "../../../assets/esp-contrata/audits-log.png";
+import adminPanelImage from "../../../assets/esp-contrata/admin-panel.png";
+import espContrataPreview from "../../../assets/esp-contrata/esp-contrata-preview.png";
 
 const lang = getLangFromUrl(Astro.url);
 const c = getEspContent(lang);
@@ -51,7 +51,7 @@ const sheet = "exp-sheet relative px-4 py-16 sm:px-6 md:py-24 md:pl-28 md:pr-10 
 <Layout
   title={c.meta.title}
   description={c.meta.description}
-  ogImage={pleromaPreview.src}
+  ogImage={espContrataPreview.src}
   ogType="article"
 >
   <div class="exp text-(--text)">

@@ -1,0 +1,4 @@
+# Netlify: redirecciones permanentes.
+# ESP Contrata se llamaba antes "Pleroma"; se conserva la URL vieja para enlaces externos.
+/projects/pleroma     /projects/esp-contrata/   301
+/projects/pleroma/    /projects/esp-contrata/   301

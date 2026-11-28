@@ -34,13 +34,14 @@ Este archivo define el contexto arquitectónico, estructura, convenciones de có
 Portfolio/
 ├── .astro/                  # Tipos y caché generada por Astro
 ├── public/                  # Assets estáticos servidos directamente
+│   ├── _redirects           # Redirecciones 301 de Netlify (p. ej. la URL antigua /projects/pleroma)
 │   ├── favicon.ico
 │   ├── favicon.svg
 │   └── fonts/               # Fuentes Satoshi-Regular y Satoshi-Bold (.woff2)
 ├── src/
 │   ├── assets/              # Imágenes y SVGs optimizados por Astro (Sharp)
 │   │   ├── higinex/         # Capturas del proyecto Higinex B2B
-│   │   ├── pleroma/         # Capturas del proyecto Pleroma
+│   │   ├── esp-contrata/    # Capturas del proyecto ESP Contrata
 │   │   ├── profile.png      # Foto de perfil del hero
 │   │   └── background.svg
 │   ├── components/          # Componentes Astro reutilizables
@@ -69,7 +70,6 @@ Portfolio/
 │   ├── pages/               # Rutas: envoltorios mínimos que renderizan el componente compartido
 │   │   ├── index.astro      # Home (español) → sections/home.astro
 │   │   ├── projects/        # esp-contrata, guardrail-api, higinex → components/projects/*/case-study.astro
-│   │   │   └── pleroma.astro # Redirección legada a /projects/esp-contrata
 │   │   └── en/              # Mismas rutas en inglés (index + projects/*)
 │   ├── sections/            # Secciones principales del Home
 │   │   ├── home.astro       # Home completo (Layout + secciones), compartido por / y /en/
