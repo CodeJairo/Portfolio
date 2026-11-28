@@ -1,0 +1,53 @@
+---
+/**
+ * CTA brutalista magnético. Renderiza <a> si recibe href, si no <button>.
+ * El motor GSAP (src/scripts/motion/magnetic.ts) lee data-magnetic.
+ */
+interface Props {
+  href?: string;
+  variant?: "acid" | "ink" | "outline" | "signal";
+  strength?: number;
+  external?: boolean;
+  size?: "md" | "lg";
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = "acid",
+  strength = 0.4,
+  external = false,
+  size = "md",
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const variants = {
+  acid: "bg-acid text-ink border-ink shadow-brutal-sm dark:border-acid dark:shadow-[4px_4px_0_0_var(--color-bone)]",
+  ink: "bg-ink text-bone border-ink shadow-[4px_4px_0_0_var(--color-acid)] dark:bg-bone dark:text-ink dark:border-bone",
+  outline: "bg-bone text-ink border-ink shadow-brutal-sm dark:bg-ink dark:text-bone dark:border-bone dark:shadow-brutal-acid-sm",
+  signal: "bg-signal text-ink border-ink shadow-brutal-sm dark:border-signal dark:shadow-[4px_4px_0_0_var(--color-bone)]",
+};
+
+const sizes = {
+  md: "px-5 py-3 text-base",
+  lg: "px-7 py-4 text-lg md:text-xl",
+};
+
+const base =
+  "group inline-flex items-center justify-center gap-2 border-[3px] font-bold select-none cursor-pointer will-change-transform " +
+  "hover:bg-signal hover:text-ink active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-colors duration-150";
+
+const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+const Tag = href ? "a" : "button";
+const linkProps = href
+  ? { href, ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}) }
+  : { type: "button" };
+---
+
+<Tag class={classes} data-magnetic={strength} {...linkProps} {...rest}>
+  <span data-magnetic-inner class="inline-flex items-center gap-2 pointer-events-none">
+    <slot />
+  </span>
+</Tag>

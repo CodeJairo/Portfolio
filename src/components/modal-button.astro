@@ -1,12 +1,24 @@
 <div x-data="{ open: false }" class="relative z-50">
-  <!-- Botón flotante con icono -->
+  <!-- Sello flotante magnético -->
   <button
-    @click="open = true"
-    class="fixed bottom-6 right-6 bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-xl px-5 py-3 rounded-full flex items-center gap-2 hover:cursor-pointer hover:scale-105 transition transform duration-300"
-    aria-label="Abrir contacto"
+    @click="open = true; $nextTick(() => $refs.close.focus())"
+    data-magnetic="0.6"
+    class="group fixed right-5 bottom-5 grid size-24 cursor-pointer place-items-center rounded-full border-[3px] border-ink bg-signal text-ink shadow-brutal-sm md:size-28 dark:border-bone dark:shadow-[4px_4px_0_0_var(--color-bone)]"
+    aria-label="Abrir opciones de contacto"
+    aria-haspopup="dialog"
+    :aria-expanded="open.toString()"
   >
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-    <span class="hidden sm:inline">Contacto</span>
+    <span data-magnetic-inner class="pointer-events-none grid place-items-center">
+      <svg class="absolute inset-0 size-full animate-[spin_14s_linear_infinite] motion-reduce:animate-none" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="seal-path" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" /></defs>
+        <text class="fill-current text-[10.5px] font-bold uppercase">
+          <textPath href="#seal-path" textLength="224" lengthAdjust="spacing">Contacto ✦ Escríbeme ✦</textPath>
+        </text>
+      </svg>
+      <svg class="size-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="square" d="M3 6h18v12H3zM3 6l9 7 9-7" />
+      </svg>
+    </span>
   </button>
 
   <!-- Overlay -->
@@ -15,62 +27,42 @@
     x-show="open"
     x-transition.opacity
     @keydown.escape.window="open = false"
-    class="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center"
+    class="fixed inset-0 flex items-center justify-center bg-ink/70 p-4"
     style="display: none;"
   >
-    <!-- Caja del modal -->
     <div
       @click.away="open = false"
-      class="bg-white/10 dark:bg-white/10 backdrop-blur-lg border border-white/20 shadow-2xl rounded-2xl max-w-md w-full mx-4 p-8 text-white relative"
-      x-transition
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-title"
+      x-show="open"
+      x-transition:enter="transition duration-300 ease-[cubic-bezier(0.34,1.8,0.64,1)]"
+      x-transition:enter-start="opacity-0 scale-75 rotate-6"
+      x-transition:enter-end="opacity-100 scale-100 rotate-0"
+      class="relative w-full max-w-md border-[3px] border-ink bg-bone p-8 text-ink shadow-[12px_12px_0_0_var(--color-acid)] dark:border-bone dark:bg-ink dark:text-bone"
     >
-      <!-- Botón cerrar -->
       <button
+        x-ref="close"
         @click="open = false"
-        class="absolute top-3 right-4 hover:cursor-pointer text-gray-300 hover:text-red-500 text-2xl font-light"
-        aria-label="Cerrar modal"
+        class="absolute -top-5 -right-5 grid size-11 cursor-pointer place-items-center border-[3px] border-ink bg-acid text-2xl font-bold text-ink hover:bg-signal"
+        aria-label="Cerrar opciones de contacto"
       >
         &times;
       </button>
 
-      <!-- Encabezado -->
-      <h2 class="text-2xl font-bold mb-1 text-center">
-        ¿Cómo deseas contactarme?
+      <h2 id="contact-title" class="font-display mb-6 text-5xl uppercase leading-[0.85]" style="--wdth: 70; --wght: 900;">
+        Escríbeme por donde prefieras
       </h2>
-      <p class="text-sm text-center mb-6 text-gray-300">
-        Elige el medio que prefieras
-      </p>
 
-      <!-- Opciones -->
-      <div class="flex flex-col gap-3.5">
-        <a
-          href="/CV.pdf"
-          rel="noopener noreferrer"
-          target="_blank"
-          class="bg-emerald-600 hover:bg-emerald-700 text-white text-center py-3 px-4 rounded-xl transition duration-300 shadow-lg flex items-center justify-center gap-2 font-medium"
-        >
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-          <span>Descargar Hoja de Vida (PDF)</span>
-        </a>
-
-        <a
-          href="mailto:jairoehr@gmail.com"
-          rel="noopener noreferrer"
-          target="_blank"
-          class="bg-indigo-600 hover:bg-indigo-700 text-white text-center py-3 px-4 rounded-xl transition duration-300 shadow-lg font-medium"
-        >
+      <div class="flex flex-col gap-3">
+        <a href="mailto:jairoehr@gmail.com" class="border-[3px] border-ink bg-acid px-4 py-3 text-lg font-bold text-ink shadow-brutal-sm transition-transform hover:-translate-y-0.5 hover:bg-signal active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:border-bone">
           Correo electrónico
         </a>
-
-        <a
-          href="https://www.linkedin.com/in/codejairo/"
-          rel="noopener noreferrer"
-          target="_blank"
-          class="bg-purple-600 hover:bg-purple-700 text-white text-center py-3 px-4 rounded-xl transition duration-300 shadow-lg font-medium"
-        >
+        <a href="https://www.linkedin.com/in/codejairo/" rel="noopener noreferrer" target="_blank" class="border-[3px] border-ink bg-cobalt px-4 py-3 text-lg font-bold text-bone shadow-brutal-sm transition-transform hover:-translate-y-0.5 hover:bg-signal hover:text-ink active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:border-bone">
           LinkedIn
+        </a>
+        <a href="/CV.pdf" rel="noopener noreferrer" target="_blank" class="border-[3px] border-ink bg-bone px-4 py-3 text-lg font-bold text-ink shadow-brutal-sm transition-transform hover:-translate-y-0.5 hover:bg-signal active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:border-bone dark:bg-ink dark:text-bone">
+          Descargar hoja de vida (PDF)
         </a>
       </div>
     </div>
