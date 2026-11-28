@@ -1,0 +1,43 @@
+---
+import KineticHeading from "../kinetic-heading.astro";
+
+interface Props {
+  badges: string[];
+  titleLines: string[];
+  subtitle: string;
+  lead: string;
+}
+
+const { badges, titleLines, subtitle, lead } = Astro.props;
+---
+
+<section class="relative overflow-hidden pt-28 pb-14 md:pt-32">
+  <div class="px-4 md:px-8">
+    <ul class="mb-8 flex flex-wrap gap-2" aria-label="Contexto del proyecto">
+      {
+        badges.map((badge, index) => (
+          <li
+            class:list={[
+              "border-[3px] border-ink px-3 py-1 text-sm font-bold dark:border-bone",
+              index === 0 ? "bg-acid text-ink dark:border-acid" : "bg-bone text-ink dark:bg-ink dark:text-bone",
+            ]}
+          >
+            {badge}
+          </li>
+        ))
+      }
+    </ul>
+
+    <KineticHeading as="h1" lines={titleLines} mode="hero" size="xl">
+      <span class="mt-4 block font-sans text-[clamp(1.25rem,3vw,2rem)] font-bold normal-case leading-tight tracking-normal">
+        {subtitle}
+      </span>
+    </KineticHeading>
+
+    <p class="mt-8 max-w-[62ch] text-lg leading-relaxed md:text-xl">{lead}</p>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <slot />
+    </div>
+  </div>
+</section>

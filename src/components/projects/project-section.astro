@@ -1,0 +1,27 @@
+---
+/** Sección de caso de estudio con titular brutal y entrada con reveal. */
+interface Props {
+  title: string;
+  intro?: string;
+  id?: string;
+  tone?: "concrete" | "bone" | "ink";
+}
+
+const { title, intro, id, tone = "concrete" } = Astro.props;
+const tones = {
+  concrete: "bg-concrete text-ink dark:bg-ink dark:text-bone",
+  bone: "bg-bone text-ink dark:bg-[#0a0a0a] dark:text-bone",
+  ink: "bg-ink text-bone dark:bg-bone dark:text-ink",
+};
+const headingId = id ? `${id}-title` : undefined;
+---
+
+<section id={id} aria-labelledby={headingId} class={`border-t-[3px] border-ink px-4 py-16 md:px-8 md:py-20 dark:border-bone ${tones[tone]}`}>
+  <header class="mb-10 max-w-4xl" data-reveal>
+    <h2 id={headingId} class="font-display text-[clamp(2.5rem,7vw,5.5rem)] uppercase leading-[0.86]" style="--wdth: 70; --wght: 900;">
+      {title}
+    </h2>
+    {intro && <p class="mt-5 max-w-[65ch] text-lg leading-relaxed">{intro}</p>}
+  </header>
+  <slot />
+</section>

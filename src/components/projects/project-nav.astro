@@ -1,0 +1,25 @@
+---
+import KineticHeading from "../kinetic-heading.astro";
+
+interface Props {
+  back: { href: string; label: string };
+  next: { href: string; label: string };
+}
+
+const { back, next } = Astro.props;
+---
+
+<nav aria-label="Navegación entre casos de estudio" class="border-t-[3px] border-ink bg-ink text-bone dark:border-bone">
+  <a
+    href={next.href}
+    class="group block overflow-hidden px-4 py-14 transition-colors duration-200 hover:bg-acid hover:text-ink md:px-8"
+  >
+    <span class="mb-3 block text-lg font-bold">Siguiente caso de estudio</span>
+    <KineticHeading as="p" lines={[next.label]} size="lg" class="text-bone! group-hover:text-ink!" />
+  </a>
+  <div class="border-t-[3px] border-bone px-4 py-5 md:px-8">
+    <a href={back.href} class="inline-block border-[3px] border-bone px-4 py-2 font-bold hover:bg-bone hover:text-ink">
+      Volver a {back.label}
+    </a>
+  </div>
+</nav>

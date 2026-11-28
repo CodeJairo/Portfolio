@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Shot {
+  id: string;
+  title: string;
+  description: string;
+  image: ImageMetadata;
+}
+
+interface Props {
+  screenshots: Shot[];
+}
+
+const { screenshots } = Astro.props;
+---
+
+<div
+  x-data="{
+    openModal: false,
+    currentImage: null,
+    currentTitle: '',
+    currentDesc: '',
+    openLightbox(img, title, desc) {
+      this.currentImage = img;
+      this.currentTitle = title;
+      this.currentDesc = desc;
+      this.openModal = true;
+      document.body.style.overflow = 'hidden';
+      this.$nextTick(() => this.$refs.closeLightbox.focus());
+    },
+    closeLightbox() {
+      this.openModal = false;
+      document.body.style.overflow = '';
+    }
+  }"
+>
+  <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      screenshots.map((shot) => (
+        <li>
+          <button
+            type="button"
+            data-tilt="0.6"
+            @click={`openLightbox(${JSON.stringify(shot.image.src)}, ${JSON.stringify(shot.title)}, ${JSON.stringify(shot.description)})`}
+            class="group block w-full cursor-zoom-in border-[3px] border-ink bg-bone text-left text-ink shadow-brutal transition-shadow hover:shadow-[12px_12px_0_0_var(--color-ink)] dark:border-bone dark:bg-ink dark:text-bone dark:shadow-brutal-acid dark:hover:shadow-[12px_12px_0_0_var(--color-acid)]"
+          >
+            <span data-depth="30" class="relative block h-48 overflow-hidden border-b-[3px] border-ink dark:border-bone">
+              <Image src={shot.image} alt="" class="h-full w-full object-cover object-top grayscale-[40%] transition duration-300 group-hover:grayscale-0" />
+              <span data-glare class="absolute inset-0" />
+            </span>
+            <span data-depth="50" class="block p-4">
+              <span class="block text-lg font-bold leading-tight">{shot.title}</span>
+              <span class="mt-1 block text-sm text-ink/75 dark:text-bone/75">{shot.description}</span>
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- Lightbox (Alpine.js) -->
+  <div
+    x-cloak
+    x-show="openModal"
+    x-transition.opacity
+    @keydown.escape.window="closeLightbox()"
+    class="fixed inset-0 z-[60] flex items-center justify-center bg-ink/85 p-4 sm:p-6"
+    style="display: none;"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="currentTitle"
+  >
+    <div @click.away="closeLightbox()" class="relative w-full max-w-5xl border-[3px] border-bone bg-ink text-bone shadow-[12px_12px_0_0_var(--color-acid)]">
+      <div class="flex items-center justify-between gap-4 border-b-[3px] border-bone p-4">
+        <div>
+          <p class="text-lg font-bold" x-text="currentTitle"></p>
+          <p class="text-sm text-bone/75" x-text="currentDesc"></p>
+        </div>
+        <button
+          x-ref="closeLightbox"
+          @click="closeLightbox()"
+          class="shrink-0 cursor-pointer border-[3px] border-bone bg-acid px-3 py-1 font-bold text-ink hover:bg-signal"
+        >
+          Cerrar (Esc)
+        </button>
+      </div>
+      <div class="flex max-h-[75vh] items-center justify-center overflow-auto p-2 sm:p-4">
+        <img :src="currentImage" :alt="currentTitle" class="max-h-[70vh] max-w-full object-contain" />
+      </div>
+    </div>
+  </div>
+</div>
