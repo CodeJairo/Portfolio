@@ -1,0 +1,26 @@
+---
+/** Encabezado de folio: número de folio, radicado decorativo y título de la sección. */
+interface Props {
+  folio: number;
+  title: string;
+  id?: string;
+}
+
+const { folio, title, id } = Astro.props;
+const folioLabel = `Folio ${String(folio).padStart(3, "0")}`;
+---
+
+<header class="exp-folio-head">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 border-(--ink-blue) pb-2 text-(--ink-blue)">
+    <span class="exp-typed text-sm font-bold">{folioLabel}</span>
+    <span class="exp-typed text-xs opacity-75">Radicado N.º 2026-0417</span>
+  </div>
+  <h2
+    id={id}
+    data-reveal
+    class="font-display mt-6 max-w-[22ch] text-[clamp(2.1rem,6vw,4.5rem)] leading-[0.95] text-(--ink-blue)"
+    style="--wdth: 68; --wght: 850;"
+  >
+    {title}
+  </h2>
+</header>

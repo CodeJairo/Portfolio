@@ -1,0 +1,25 @@
+---
+/**
+ * Sello de caucho rojo (ESP Contrata). Visible por defecto en CSS;
+ * src/scripts/motion/stamp.ts lo hace caer con rebote al entrar en viewport.
+ * Es decorativo: el significado ya está en el texto de la página.
+ */
+interface Props {
+  label: string;
+  sub?: string;
+  /** Inclinación final del sello en grados (CSS). */
+  rotate?: number;
+  /** Giro extra desde el que cae (GSAP). */
+  spin?: number;
+  class?: string;
+}
+
+const { label, sub, rotate = -8, spin = -16, class: className = "" } = Astro.props;
+---
+
+<span class:list={["exp-stamp-wrap", className]} style={`--stamp-rot: ${rotate}deg;`} aria-hidden="true">
+  <span class="exp-stamp" data-stamp={spin}>
+    <span class="exp-stamp__label font-display" style="--wdth: 62; --wght: 900;">{label}</span>
+    {sub && <span class="exp-stamp__sub exp-typed">{sub}</span>}
+  </span>
+</span>

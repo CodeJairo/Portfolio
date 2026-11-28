@@ -1,0 +1,13 @@
+---
+/** Nota al margen manuscrita en tinta roja. */
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<aside class:list={["exp-note exp-typed", className]}>
+  <span class="block text-[0.7rem] font-bold opacity-80">Nota al margen</span>
+  <span class="mt-1 block"><slot /></span>
+</aside>

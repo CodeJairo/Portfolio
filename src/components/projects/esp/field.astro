@@ -1,0 +1,14 @@
+---
+/** Campo de formulario oficial: etiqueta mecanografiada y valor sobre línea. */
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className = "" } = Astro.props;
+---
+
+<div class:list={["exp-field", className]}>
+  <dt class="exp-typed text-xs text-(--seal-text)">{label}</dt>
+  <dd class="exp-field__value"><slot /></dd>
+</div>
