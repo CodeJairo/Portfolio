@@ -4,10 +4,14 @@ interface Props {
   class?: string;
 }
 
+import { getEspContent } from "../../../i18n/projects/esp-contrata";
+import { getLangFromUrl } from "../../../i18n/utils";
+
 const { class: className = "" } = Astro.props;
+const { labels } = getEspContent(getLangFromUrl(Astro.url));
 ---
 
 <aside class:list={["exp-note exp-typed", className]}>
-  <span class="block text-[0.7rem] font-bold opacity-80">Nota al margen</span>
+  <span class="block text-[0.7rem] font-bold opacity-80">{labels.marginNote}</span>
   <span class="mt-1 block"><slot /></span>
 </aside>

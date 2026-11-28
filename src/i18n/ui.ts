@@ -70,6 +70,8 @@ const es = {
   "modal.title": "Escríbeme por donde prefieras",
   "modal.email": "Correo electrónico",
   "modal.cv": "Descargar hoja de vida (PDF)",
+
+  "gallery.close": "Cerrar (Esc)",
 } as const;
 
 type UIKey = keyof typeof es;
@@ -116,6 +118,8 @@ const en: Record<UIKey, string> = {
   "modal.title": "Reach me however you prefer",
   "modal.email": "Email",
   "modal.cv": "Download CV (PDF)",
+
+  "gallery.close": "Close (Esc)",
 };
 
 export const ui: Record<Lang, Record<UIKey, string>> = { es, en };
