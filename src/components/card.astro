@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 interface Tech {
   name: string;
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const { img, alt, title, techs, description, href } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
 const titleId = `card-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
 
@@ -51,7 +53,7 @@ const titleId = `card-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
       <p class="mt-3 text-base leading-relaxed text-ink/80 dark:text-bone/80">{description}</p>
     </div>
 
-    <ul data-depth="80" class="pointer-events-auto relative z-10 flex flex-wrap gap-2" aria-label={`Tecnologías de ${title}`}>
+    <ul data-depth="80" class="pointer-events-auto relative z-10 flex flex-wrap gap-2" aria-label={`${t("card.techsPrefix")} ${title}`}>
       {
         techs.map((tech) => (
           <li>

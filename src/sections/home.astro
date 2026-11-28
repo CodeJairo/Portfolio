@@ -1,0 +1,20 @@
+---
+/**
+ * Home completo, compartido por todas las rutas de idioma
+ * (src/pages/index.astro y src/pages/en/index.astro). El idioma sale de la URL.
+ */
+import Layout from "../layouts/Layout.astro";
+import Section1 from "./section1.astro";
+import Section2 from "./section2.astro";
+import Section3 from "./section3.astro";
+import { getHomeContent } from "../i18n/home";
+import { getLangFromUrl } from "../i18n/utils";
+
+const { meta } = getHomeContent(getLangFromUrl(Astro.url));
+---
+
+<Layout title={meta.title} description={meta.description} ogImage="/profile.png">
+  <Section1 />
+  <Section2 />
+  <Section3 />
+</Layout>

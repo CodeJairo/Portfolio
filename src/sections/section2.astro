@@ -6,16 +6,22 @@ import MagneticButton from "../components/magnetic-button.astro";
 import higinexPreview from "../assets/higinex/higinex-preview.png";
 import pleromaPreview from "../assets/pleroma/pleroma-preview.png";
 import guardrailPreview from "../assets/guardrail/guardrail-preview.svg";
+import { getHomeContent } from "../i18n/home";
+import { getLangFromUrl, localizeExistingPath, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { showcase } = getHomeContent(lang);
+const { espContrata, higinex, guardrail } = showcase;
 
 const experience = [
   {
-    role: "Desarrollador full stack freelance",
+    role: espContrata.role,
     title: "ESP Contrata",
-    body: "Diseñé la arquitectura multi tenant y los controles de acceso de una plataforma de contratación pública. La solución mantiene aislada la información de cada empresa, registra operaciones críticas y centraliza expedientes, CDP y contratos.",
+    body: espContrata.body,
     card: {
       img: pleromaPreview,
-      alt: "ESP Contrata, sistema de gestión de contratación pública",
-      description: "Sistema multi tenant para gestionar terceros, presupuestos, contratos y auditoría en entidades de servicios públicos.",
+      ...espContrata.card,
       techs: [
         { name: "Angular 21", url: "https://angular.dev/" },
         { name: "NestJS", url: "https://nestjs.com/" },
@@ -23,17 +29,16 @@ const experience = [
         { name: "AWS S3", url: "https://aws.amazon.com/s3/" },
       ],
     },
-    href: "/projects/esp-contrata",
+    href: localizeExistingPath("/projects/esp-contrata", lang),
     extra: null,
   },
   {
-    role: "Desarrollador full stack freelance",
+    role: higinex.role,
     title: "Higinex S.A.S.",
-    body: "Lideré el desarrollo integral de un comercio electrónico B2B para automatizar inventario y ventas a clientes corporativos. Construí una API REST con diseño orientado al dominio, seguridad alineada con OWASP y despliegues reproducibles con Docker.",
+    body: higinex.body,
     card: {
       img: higinexPreview,
-      alt: "Higinex, plataforma B2B de comercio electrónico de productos de aseo",
-      description: "Plataforma de comercio electrónico B2B para catálogo, precios negociados, pedidos e inventario de productos de aseo.",
+      ...higinex.card,
       techs: [
         { name: "Angular 21", url: "https://angular.dev/" },
         { name: "NestJS", url: "https://nestjs.com/" },
@@ -41,20 +46,19 @@ const experience = [
         { name: "Docker", url: "https://www.docker.com/" },
       ],
     },
-    href: "/projects/higinex",
+    href: localizeExistingPath("/projects/higinex", lang),
     extra: null,
   },
 ];
 
 const projects = [
   {
-    role: "Open source, CLI y npm, DevSecOps",
+    role: guardrail.role,
     title: "Guardrail API",
-    body: "Herramienta CLI para desarrolladores backend y pipelines de CI/CD. Combina análisis de contratos OpenAPI con pruebas activas no destructivas y exporta reportes SARIF 2.1.0.",
+    body: guardrail.body,
     card: {
       img: guardrailPreview,
-      alt: "Guardrail API, CLI de auditoría de seguridad de APIs",
-      description: "Herramienta CLI y paquete npm para auditar APIs mediante análisis OpenAPI, pruebas dinámicas y reportes SARIF para CI/CD.",
+      ...guardrail.card,
       techs: [
         { name: "TypeScript", url: "https://www.typescriptlang.org/" },
         { name: "Node.js", url: "https://nodejs.org/" },
@@ -62,23 +66,23 @@ const projects = [
         { name: "Vitest", url: "https://vitest.dev/" },
       ],
     },
-    href: "/projects/guardrail-api",
-    extra: { href: "https://github.com/CodeJairo/guardrail-api", label: "Ver repositorio" },
+    href: localizeExistingPath("/projects/guardrail-api", lang),
+    extra: { href: "https://github.com/CodeJairo/guardrail-api", label: guardrail.extraLabel ?? "GitHub" },
   },
 ];
 
 const groups = [
   {
     id: "experiencia",
-    heading: ["Experiencia"],
-    intro: "Mi práctica profesional en curso y los proyectos freelance que he desarrollado para clientes reales.",
+    heading: showcase.experience.heading,
+    intro: showcase.experience.intro,
     items: experience,
     tone: "bg-concrete dark:bg-ink",
   },
   {
     id: "proyectos",
-    heading: ["Proyectos"],
-    intro: "Herramientas construidas para explorar arquitectura backend y seguridad de APIs.",
+    heading: showcase.projects.heading,
+    intro: showcase.projects.intro,
     items: projects,
     tone: "bg-bone dark:bg-[#0a0a0a]",
   },
@@ -115,7 +119,7 @@ const groups = [
               <p class="mt-5 max-w-[60ch] text-lg leading-relaxed">{item.body}</p>
               <div class="mt-8 flex flex-wrap items-center gap-4">
                 <MagneticButton href={item.href} variant="acid">
-                  Ver caso de estudio
+                  {t("cta.caseStudy")}
                 </MagneticButton>
                 {item.extra && (
                   <MagneticButton href={item.extra.href} external variant="outline">

@@ -1,14 +1,17 @@
 ---
 import KineticHeading from "./kinetic-heading.astro";
 import MagneticButton from "./magnetic-button.astro";
+import { getLangFromUrl, localizePath, useTranslations } from "../i18n/utils";
 
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const currentYear = new Date().getFullYear();
 
 const nav = [
-  { href: "/#inicio", label: "Inicio" },
-  { href: "/#experiencia", label: "Experiencia" },
-  { href: "/#proyectos", label: "Proyectos" },
-  { href: "/#sobre-mi", label: "Sobre mí" },
+  { href: localizePath("/#inicio", lang), label: t("footer.home") },
+  { href: localizePath("/#experiencia", lang), label: t("nav.experience") },
+  { href: localizePath("/#proyectos", lang), label: t("nav.projects") },
+  { href: localizePath("/#sobre-mi", lang), label: t("nav.about") },
 ];
 
 const socials = [
@@ -27,22 +30,22 @@ const socials = [
 
 <footer class="relative overflow-hidden border-t-[3px] border-ink bg-acid text-ink dark:border-bone">
   <div class="px-4 pt-14 md:px-8">
-    <p class="mb-2 max-w-md text-lg font-bold">¿Tienes un sistema que construir o una API que asegurar?</p>
-    <KineticHeading as="p" lines={["Hablemos"]} size="hero" class="text-ink! dark:text-ink!" />
+    <p class="mb-2 max-w-md text-lg font-bold">{t("footer.question")}</p>
+    <KineticHeading as="p" lines={[t("footer.heading")]} size="hero" class="text-ink! dark:text-ink!" />
   </div>
 
   <div class="grid gap-10 border-t-[3px] border-ink px-4 py-10 md:grid-cols-3 md:px-8">
     <div class="space-y-3">
-      <a href="/#inicio" class="font-display text-3xl uppercase" style="--wdth: 112; --wght: 900;">CodeJairo</a>
+      <a href={localizePath("/#inicio", lang)} class="font-display text-3xl uppercase" style="--wdth: 112; --wght: 900;">CodeJairo</a>
       <p class="max-w-xs text-base leading-relaxed">
-        Ingeniería de software full-stack: interfaces reactivas y arquitecturas backend escalables.
+        {t("footer.tagline")}
       </p>
     </div>
 
-    <nav aria-label="Pie de página" class="flex flex-col gap-1 text-lg font-bold">
+    <nav aria-label={t("footer.navLabel")} class="flex flex-col gap-1 text-lg font-bold">
       {nav.map((item) => <a href={item.href} class="w-fit underline-offset-4 hover:underline hover:decoration-[3px]">{item.label}</a>)}
-      <a href="/CV.pdf" target="_blank" rel="noopener noreferrer" class="w-fit underline-offset-4 hover:underline hover:decoration-[3px]">
-        Descargar CV (PDF)
+      <a href={t("cv.href")} target="_blank" rel="noopener noreferrer" class="w-fit underline-offset-4 hover:underline hover:decoration-[3px]">
+        {t("footer.downloadCv")}
       </a>
     </nav>
 
@@ -56,7 +59,7 @@ const socials = [
           </MagneticButton>
         ))
       }
-      <MagneticButton href="mailto:jairoehr@gmail.com" variant="ink" strength={0.55} aria-label="Enviar correo" class="p-3!">
+      <MagneticButton href="mailto:jairoehr@gmail.com" variant="ink" strength={0.55} aria-label={t("footer.email")} class="p-3!">
         <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="square" d="M3 6h18v12H3zM3 6l9 7 9-7" />
         </svg>

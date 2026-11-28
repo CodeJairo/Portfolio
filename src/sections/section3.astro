@@ -1,49 +1,32 @@
 ---
 import KineticHeading from "../components/kinetic-heading.astro";
+import { getHomeContent } from "../i18n/home";
+import { getLangFromUrl } from "../i18n/utils";
 
-const traits = [
-  {
-    title: "Perfil full stack",
-    body: "Combino diseño y reactividad en el cliente con arquitectura robusta en el servidor. Creo soluciones completas: desde la experiencia de usuario hasta los modelos de datos y el despliegue continuo.",
-    tone: "bg-acid text-ink",
-  },
-  {
-    title: "Frontend reactivo y UI",
-    body: "Trabajo con <strong>Astro</strong>, <strong>Angular</strong> y <strong>React</strong>, con <strong>TypeScript</strong> y <strong>Tailwind CSS</strong>. Diseño interfaces modulares, accesibles y fluidas, con atención al detalle visual.",
-    tone: "bg-bone text-ink",
-  },
-  {
-    title: "Backend y bases de datos",
-    body: "APIs REST y servicios escalables con <strong>Python (FastAPI, Polars)</strong> y <strong>Node.js (NestJS, Express)</strong>, persistencia en <strong>PostgreSQL</strong> y <strong>Prisma</strong>, y caché con <strong>Redis</strong>.",
-    tone: "bg-cobalt text-bone",
-  },
-  {
-    title: "Seguridad y gobernanza",
-    body: "Autenticación <strong>JWT/RBAC</strong>, aislamiento de datos <strong>multi tenant</strong>, trazabilidad con logs de auditoría y sanitización de datos alineada con <strong>OWASP</strong>.",
-    tone: "bg-signal text-ink",
-  },
-  {
-    title: "Streaming y datos",
-    body: "Pipelines de eventos distribuidos con <strong>Redpanda / Kafka</strong> y procesamiento analítico de alto rendimiento, para sistemas desacoplados, consistentes y reactivos.",
-    tone: "bg-ink text-bone dark:bg-bone dark:text-ink",
-  },
-  {
-    title: "Calidad y DevOps",
-    body: "Desarrollo guiado por pruebas (<strong>TDD</strong>), diseño guiado por el dominio (<strong>DDD</strong>), contenedores con <strong>Docker</strong> y despliegues automatizados con <strong>GitHub Actions</strong>.",
-    tone: "bg-acid text-ink",
-  },
+const lang = getLangFromUrl(Astro.url);
+const { about } = getHomeContent(lang);
+
+// Los tonos se asocian por posición; el texto viene de src/i18n/home.ts.
+const tones = [
+  "bg-acid text-ink",
+  "bg-bone text-ink",
+  "bg-cobalt text-bone",
+  "bg-signal text-ink",
+  "bg-ink text-bone dark:bg-bone dark:text-ink",
+  "bg-acid text-ink",
 ];
+const traits = about.traits.map((trait, i) => ({ ...trait, tone: tones[i % tones.length] }));
 ---
 
 <section id="sobre-mi" aria-labelledby="sobre-mi-title" class="relative overflow-hidden border-t-[3px] border-ink bg-concrete py-20 dark:border-bone dark:bg-ink">
   <div class="px-4 md:px-8">
-    <KineticHeading id="sobre-mi-title" lines={["Sobre mí"]} size="xl" />
+    <KineticHeading id="sobre-mi-title" lines={about.heading} size="xl" />
     <div class="mt-6 flex flex-wrap items-end justify-between gap-6">
       <p class="max-w-[60ch] text-lg md:text-xl" data-reveal>
-        Ingeniería de software con visión integral: interfaces interactivas sobre arquitecturas backend escalables, seguras y de alto rendimiento.
+        {about.intro}
       </p>
       <div class="flex items-center gap-4">
-        <p class="text-sm font-bold" id="throw-hint" data-throw-hint hidden>Arrastra y lanza las tarjetas.</p>
+        <p class="text-sm font-bold" id="throw-hint" data-throw-hint hidden>{about.throwHint}</p>
         <button
           type="button"
           data-throw-reset
@@ -51,7 +34,7 @@ const traits = [
           aria-describedby="throw-hint"
           class="cursor-pointer border-[3px] border-ink bg-bone px-4 py-2 font-bold shadow-brutal-sm hover:bg-acid active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:border-bone dark:bg-ink dark:shadow-brutal-acid-sm dark:hover:text-ink"
         >
-          Ordenar tarjetas
+          {about.throwReset}
         </button>
       </div>
     </div>

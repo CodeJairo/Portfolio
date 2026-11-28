@@ -75,6 +75,16 @@ export function routeExists(path: string): boolean {
   return existingRoutes.has(normalize(path));
 }
 
+/**
+ * Como `localizePath`, pero si la página aún no existe en `lang` enlaza a la
+ * versión del idioma por defecto en vez de a un 404 (útil mientras se traduce).
+ */
+export function localizeExistingPath(path: string, lang: Lang): string {
+  const localized = localizePath(path, lang);
+  const [pathname] = localized.split("#");
+  return routeExists(pathname || "/") ? localized : localizePath(path, defaultLang);
+}
+
 /** Versiones de la ruta actual que existen, en el orden de `languages`. */
 export function getAlternates(url: URL): { lang: Lang; path: string }[] {
   const base = stripLang(url.pathname);

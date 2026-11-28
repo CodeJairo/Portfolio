@@ -4,25 +4,15 @@
  * Solo texto: el convenio de confidencialidad no permite mostrar código,
  * capturas ni datos de clientes, así que no tiene caso de estudio.
  */
-const areas = [
-  {
-    title: "Analítica para licitaciones",
-    body: "Lidero el diseño y desarrollo de herramientas de datos para procesos de licitación: una herramienta que automatiza el análisis y la extracción de requerimientos de los pliegos de condiciones, y tableros y pipelines de datos sobre el histórico de licitaciones para apoyar la toma de decisiones.",
-    tone: "bg-acid text-ink",
-  },
-  {
-    title: "Infraestructura y ciberseguridad",
-    body: "Apoyo el análisis y la formulación técnica de proyectos de infraestructura y ciberseguridad para licitaciones y clientes corporativos, con soluciones de fabricantes como Fortinet, Kaspersky y ESET.",
-    tone: "bg-bone text-ink dark:bg-ink dark:text-bone",
-  },
-  {
-    title: "Seguridad interna",
-    body: "Participo en el fortalecimiento de la infraestructura tecnológica de la empresa: políticas y controles de ciberseguridad, control de acceso, auditoría y mitigación de riesgos.",
-    tone: "bg-cobalt text-bone",
-  },
-];
+import { getHomeContent } from "../i18n/home";
+import { getLangFromUrl } from "../i18n/utils";
 
-const stack = ["Python", "APIs de modelos de IA", "Angular", "AWS S3", "Docker"];
+const { currentRole } = getHomeContent(getLangFromUrl(Astro.url));
+
+// Los tonos se asocian por posición; el texto viene de src/i18n/home.ts.
+const tones = ["bg-acid text-ink", "bg-bone text-ink dark:bg-ink dark:text-bone", "bg-cobalt text-bone"];
+const areas = currentRole.areas.map((area, i) => ({ ...area, tone: tones[i % tones.length] }));
+const stack = currentRole.stack;
 ---
 
 <article
@@ -36,9 +26,9 @@ const stack = ["Python", "APIs de modelos de IA", "Angular", "AWS S3", "Docker"]
         <span class="absolute inline-flex size-full animate-ping bg-acid opacity-75 motion-reduce:animate-none"></span>
         <span class="relative inline-flex size-2.5 bg-acid"></span>
       </span>
-      En curso
+      {currentRole.badge}
     </span>
-    <span class="text-sm font-bold">Práctica profesional de 6 meses, desde noviembre de 2026</span>
+    <span class="text-sm font-bold">{currentRole.period}</span>
   </div>
 
   <h3
@@ -46,11 +36,11 @@ const stack = ["Python", "APIs de modelos de IA", "Angular", "AWS S3", "Docker"]
     class="font-display mt-6 text-[clamp(2.25rem,5.5vw,4.5rem)] uppercase leading-[0.88]"
     style="--wdth: 70; --wght: 900;"
   >
-    Practicante de ingeniería de software
+    {currentRole.title}
   </h3>
   <p class="mt-3 text-lg font-bold md:text-xl">D.Skey Technological Solutions, Medellín</p>
   <p class="mt-4 max-w-[65ch] text-lg leading-relaxed">
-    Práctica profesional en el área de Tecnología y Comercio, centrada en analítica de datos para licitaciones y en ciberseguridad.
+    {currentRole.summary}
   </p>
 
   <ul class="mt-8 grid gap-6 lg:grid-cols-3">
@@ -66,7 +56,7 @@ const stack = ["Python", "APIs de modelos de IA", "Angular", "AWS S3", "Docker"]
     }
   </ul>
 
-  <ul class="mt-8 flex flex-wrap gap-2" aria-label="Stack que uso en la práctica">
+  <ul class="mt-8 flex flex-wrap gap-2" aria-label={currentRole.stackLabel}>
     {stack.map((tech) => <li class="border-2 border-ink px-2.5 py-1 text-sm font-bold dark:border-bone">{tech}</li>)}
   </ul>
 </article>

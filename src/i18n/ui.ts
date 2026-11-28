@@ -48,6 +48,28 @@ const es = {
   // `unavailable` se lee en el idioma ACTUAL de la página.
   "lang.switchTo": "Ver esta página en español",
   "lang.unavailable": "La versión en inglés aún no está disponible",
+
+  "theme.toggle": "Cambiar tema claro u oscuro",
+
+  "cv.href": "/CV.pdf",
+  "cta.downloadCv": "Descargar CV",
+  "cta.caseStudy": "Ver caso de estudio",
+  "card.techsPrefix": "Tecnologías de",
+
+  "footer.question": "¿Tienes un sistema que construir o una API que asegurar?",
+  "footer.heading": "Hablemos",
+  "footer.tagline": "Ingeniería de software full-stack: interfaces reactivas y arquitecturas backend escalables.",
+  "footer.navLabel": "Pie de página",
+  "footer.home": "Inicio",
+  "footer.downloadCv": "Descargar CV (PDF)",
+  "footer.email": "Enviar correo",
+
+  "modal.open": "Abrir opciones de contacto",
+  "modal.close": "Cerrar opciones de contacto",
+  "modal.seal": "Contacto ✦ Escríbeme ✦",
+  "modal.title": "Escríbeme por donde prefieras",
+  "modal.email": "Correo electrónico",
+  "modal.cv": "Descargar hoja de vida (PDF)",
 } as const;
 
 type UIKey = keyof typeof es;
@@ -71,6 +93,29 @@ const en: Record<UIKey, string> = {
   "lang.switcherLabel": "Language",
   "lang.switchTo": "Read this page in English",
   "lang.unavailable": "The Spanish version is not available yet",
+
+  "theme.toggle": "Toggle light or dark theme",
+
+  // Cambiar a "/CV-en.pdf" cuando exista la versión en inglés del CV.
+  "cv.href": "/CV.pdf",
+  "cta.downloadCv": "Download CV",
+  "cta.caseStudy": "View case study",
+  "card.techsPrefix": "Technologies used in",
+
+  "footer.question": "Got a system to build or an API to secure?",
+  "footer.heading": "Let's talk",
+  "footer.tagline": "Full-stack software engineering: reactive interfaces and scalable backend architectures.",
+  "footer.navLabel": "Footer",
+  "footer.home": "Home",
+  "footer.downloadCv": "Download CV (PDF)",
+  "footer.email": "Send an email",
+
+  "modal.open": "Open contact options",
+  "modal.close": "Close contact options",
+  "modal.seal": "Contact ✦ Get in touch ✦",
+  "modal.title": "Reach me however you prefer",
+  "modal.email": "Email",
+  "modal.cv": "Download CV (PDF)",
 };
 
 export const ui: Record<Lang, Record<UIKey, string>> = { es, en };

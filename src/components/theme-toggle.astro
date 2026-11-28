@@ -1,5 +1,11 @@
+---
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
 <span class="relative inline-flex items-center" data-magnetic="0.3">
-  <input type="checkbox" id="theme-toggle" class="peer l" aria-label="Cambiar tema claro u oscuro" />
+  <input type="checkbox" id="theme-toggle" class="peer l" aria-label={t("theme.toggle")} />
 </span>
 
 <script>

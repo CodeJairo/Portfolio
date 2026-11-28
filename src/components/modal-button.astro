@@ -1,10 +1,16 @@
+---
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
 <div x-data="{ open: false }" class="relative z-50">
   <!-- Sello flotante magnético -->
   <button
     @click="open = true; $nextTick(() => $refs.close.focus())"
     data-magnetic="0.6"
     class="group fixed right-5 bottom-5 grid size-24 cursor-pointer place-items-center rounded-full border-[3px] border-ink bg-signal text-ink shadow-brutal-sm md:size-28 dark:border-bone dark:shadow-[4px_4px_0_0_var(--color-bone)]"
-    aria-label="Abrir opciones de contacto"
+    aria-label={t("modal.open")}
     aria-haspopup="dialog"
     :aria-expanded="open.toString()"
   >
@@ -12,7 +18,7 @@
       <svg class="absolute inset-0 size-full animate-[spin_14s_linear_infinite] motion-reduce:animate-none" viewBox="0 0 100 100" aria-hidden="true">
         <defs><path id="seal-path" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0" /></defs>
         <text class="fill-current text-[10.5px] font-bold uppercase">
-          <textPath href="#seal-path" textLength="224" lengthAdjust="spacing">Contacto ✦ Escríbeme ✦</textPath>
+          <textPath href="#seal-path" textLength="224" lengthAdjust="spacing">{t("modal.seal")}</textPath>
         </text>
       </svg>
       <svg class="size-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -45,24 +51,24 @@
         x-ref="close"
         @click="open = false"
         class="absolute -top-5 -right-5 grid size-11 cursor-pointer place-items-center border-[3px] border-ink bg-acid text-2xl font-bold text-ink hover:bg-signal"
-        aria-label="Cerrar opciones de contacto"
+        aria-label={t("modal.close")}
       >
         &times;
       </button>
 
       <h2 id="contact-title" class="font-display mb-6 text-5xl uppercase leading-[0.85]" style="--wdth: 70; --wght: 900;">
-        Escríbeme por donde prefieras
+        {t("modal.title")}
       </h2>
 
       <div class="flex flex-col gap-3">
         <a href="mailto:jairoehr@gmail.com" class="border-[3px] border-ink bg-acid px-4 py-3 text-lg font-bold text-ink shadow-brutal-sm transition-transform hover:-translate-y-0.5 hover:bg-signal active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:border-bone">
-          Correo electrónico
+          {t("modal.email")}
         </a>
         <a href="https://www.linkedin.com/in/codejairo/" rel="noopener noreferrer" target="_blank" class="border-[3px] border-ink bg-cobalt px-4 py-3 text-lg font-bold text-bone shadow-brutal-sm transition-transform hover:-translate-y-0.5 hover:bg-signal hover:text-ink active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:border-bone">
           LinkedIn
         </a>
-        <a href="/CV.pdf" rel="noopener noreferrer" target="_blank" class="border-[3px] border-ink bg-bone px-4 py-3 text-lg font-bold text-ink shadow-brutal-sm transition-transform hover:-translate-y-0.5 hover:bg-signal active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:border-bone dark:bg-ink dark:text-bone">
-          Descargar hoja de vida (PDF)
+        <a href={t("cv.href")} rel="noopener noreferrer" target="_blank" class="border-[3px] border-ink bg-bone px-4 py-3 text-lg font-bold text-ink shadow-brutal-sm transition-transform hover:-translate-y-0.5 hover:bg-signal active:translate-x-[3px] active:translate-y-[3px] active:shadow-none dark:border-bone dark:bg-ink dark:text-bone">
+          {t("modal.cv")}
         </a>
       </div>
     </div>
