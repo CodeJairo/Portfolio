@@ -1,11 +1,30 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-@tailwind utilities;
+
+/* ───────────────────────── Tokens brutalistas ───────────────────────── */
+@theme {
+  --color-ink: #000000;
+  --color-concrete: #e4e4df;
+  --color-bone: #f7f7f2;
+  --color-acid: #e6ff00;
+  --color-signal: #ff4a1c;
+  --color-cobalt: #2a3cff;
+  --color-cobalt-soft: #8f9bff;
+
+  --font-display: "Archivo", "Arial Narrow", sans-serif;
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-brutal: 8px 8px 0 0 var(--color-ink);
+  --shadow-brutal-sm: 4px 4px 0 0 var(--color-ink);
+  --shadow-brutal-acid: 8px 8px 0 0 var(--color-acid);
+  --shadow-brutal-acid-sm: 4px 4px 0 0 var(--color-acid);
+}
 
 [x-cloak] {
   display: none !important;
 }
 
+/* ───────────────────────── Fuentes ───────────────────────── */
 @font-face {
   font-family: "Satoshi";
   font-style: normal;
@@ -16,19 +35,25 @@
 
 @font-face {
   font-family: "Satoshi";
-  font-style: bold;
+  font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url("/fonts/Satoshi-Bold.woff2") format("woff2");
 }
 
-body {
-  font-family: "Satoshi", monospace;
+/* Archivo variable: ejes wdth (62–125) y wght (100–900) */
+@font-face {
+  font-family: "Archivo";
   font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/Archivo-Variable-latin.woff2") format("woff2");
 }
 
-html {
-  scroll-behavior: smooth;
+/* ───────────────────────── Base ───────────────────────── */
+body {
+  font-family: var(--font-sans);
 }
 
 html,
@@ -38,31 +63,119 @@ body {
   overflow-x: clip;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 5px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #555;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-.dark ::-webkit-scrollbar-thumb {
-  background: #555;
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #888;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
+::selection {
+  background: var(--color-acid);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 3px;
+}
+
+.dark :focus-visible {
+  outline-color: var(--color-acid);
+}
+
+/* Display cinético: el ancho/peso se animan con font-variation-settings */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings:
+    "wdth" var(--wdth, 75),
+    "wght" var(--wght, 850);
+  font-kerning: normal;
+}
+
+/* Cada letra resuelve sus propias variables: así GSAP puede estirarlas una a una */
+.kinetic-char {
+  display: inline-block;
+  font-variation-settings:
+    "wdth" var(--wdth, 75),
+    "wght" var(--wght, 850);
+  will-change: transform;
+}
+
+/* Botón magnético: amplía el área de captura del cursor.
+   En @layer components para que utilidades como .fixed lo sobrescriban. */
+@layer components {
+  [data-magnetic] {
+    position: relative;
+  }
+
+  /* z-index -1: amplía la zona de captura sin tapar el contenido
+     (si la tapara, bloquearía clics, p. ej. en el checkbox del tema). */
+  [data-magnetic]::after {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    z-index: -1;
+  }
+
+  :root[data-motion="off"] [data-magnetic]::after {
+    display: none;
+  }
+}
+
+/* Brillo que sigue al cursor en tarjetas con tilt */
+[data-glare] {
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgb(230 255 0 / 0.35),
+    transparent 55%
+  );
+  mix-blend-mode: hard-light;
+}
+
+/* Contorno para tipografía hueca */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-ink);
+}
+
+.dark .text-outline {
+  -webkit-text-stroke-color: var(--color-bone);
+}
+
+/* Cinta de advertencia */
+.hazard {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-ink) 0 14px,
+    var(--color-acid) 14px 28px
+  );
+}
+
+/* ───────────────────────── Scrollbar ───────────────────────── */
+::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-concrete);
+  border-left: 3px solid var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-signal);
+}
+.dark ::-webkit-scrollbar-track {
+  background: var(--color-ink);
+  border-left-color: var(--color-bone);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-acid);
+}
+
+/* ───────────────────────── Utilidades heredadas ───────────────────────── */
 .blinking-cursor {
   animation: blink 1s step-end infinite;
 }
@@ -73,69 +186,19 @@ body {
   }
 }
 
-/* Entry Animations */
-.animate-fade-up {
-  animation: fadeUp 0.8s ease-out forwards;
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.animate-fade-in {
-  animation: fadeIn 1s ease-out forwards;
-  opacity: 0;
-}
-
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-  }
-}
-
-/* Delay Utilities */
-.delay-100 {
-  animation-delay: 100ms;
-}
-.delay-200 {
-  animation-delay: 200ms;
-}
-.delay-300 {
-  animation-delay: 300ms;
-}
-.delay-500 {
-  animation-delay: 500ms;
-}
-
-.fill-mode-backwards {
-  animation-fill-mode: backwards;
-}
-.fill-mode-forwards {
-  animation-fill-mode: forwards;
-}
-.fill-mode-both {
-  animation-fill-mode: both;
-}
-
-/* Bloquea transiciones de Tailwind mientras dure el círculo */
+/* Bloquea transiciones de Tailwind mientras dura el círculo del theme toggle */
 :root[data-is-animating] * {
   transition: none !important;
   animation-play-state: paused !important;
 }
 
-/* Configuramos las capas de la View Transition */
+/* Capas de la View Transition del cambio de tema */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-/* La 'foto' del tema nuevo debe estar arriba para ser revelada */
 ::view-transition-new(root) {
   z-index: 9999;
 }
@@ -144,33 +207,18 @@ body {
   z-index: 1;
 }
 
+/* ───────────────────────── Movimiento reducido ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-    animation: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-:root[data-reduced-motion] [data-aos] {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-  animation: none !important;
-}
-
-@media (max-width: 767px) {
-  [data-aos="fade-left"],
-  [data-aos="fade-right"],
-  [data-aos="fade-up-left"],
-  [data-aos="fade-up-right"],
-  [data-aos="fade-down-left"],
-  [data-aos="fade-down-right"] {
-    transform: translate3d(0, 20px, 0) !important;
-  }
+/* Estado inicial de los reveals: solo se oculta cuando JS y el motor están activos */
+:root[data-motion="on"] [data-reveal] {
+  visibility: hidden;
 }
