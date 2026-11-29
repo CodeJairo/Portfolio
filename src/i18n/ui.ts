@@ -98,8 +98,7 @@ const en: Record<UIKey, string> = {
 
   "theme.toggle": "Toggle light or dark theme",
 
-  // Cambiar a "/CV-en.pdf" cuando exista la versión en inglés del CV.
-  "cv.href": "/CV.pdf",
+  "cv.href": "/CV-en.pdf",
   "cta.downloadCv": "Download CV",
   "cta.caseStudy": "View case study",
   "card.techsPrefix": "Technologies used in",
