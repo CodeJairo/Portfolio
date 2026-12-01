@@ -1,7 +1,7 @@
 ---
 import KineticHeading from "./kinetic-heading.astro";
 import MagneticButton from "./magnetic-button.astro";
-import { getLangFromUrl, localizePath, useTranslations } from "../i18n/utils";
+import { getLangFromUrl, localizePath, solutionsUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -46,6 +46,13 @@ const socials = [
       {nav.map((item) => <a href={item.href} class="w-fit underline-offset-4 hover:underline hover:decoration-[3px]">{item.label}</a>)}
       <a href={t("cv.href")} target="_blank" rel="noopener noreferrer" class="w-fit underline-offset-4 hover:underline hover:decoration-[3px]">
         {t("footer.downloadCv")}
+      </a>
+      <a href={solutionsUrl(lang)} hreflang={lang} class="inline-flex w-fit items-center gap-1 underline-offset-4 hover:underline hover:decoration-[3px]">
+        {t("footer.solutions")}
+        <svg class="size-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="square" d="M7 17 17 7M8 7h9v9" />
+        </svg>
+        <span class="sr-only">{t("nav.externalSite")}</span>
       </a>
     </nav>
 

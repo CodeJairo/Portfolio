@@ -42,6 +42,8 @@ const es = {
   "nav.projects": "Proyectos",
   "nav.about": "Sobre mí",
   "nav.cvNewTab": "(PDF, abre en una pestaña nueva)",
+  "nav.solutions": "Soluciones",
+  "nav.externalSite": "(sitio externo)",
 
   "lang.switcherLabel": "Idioma",
   // `switchTo` se lee en el idioma DESTINO (va en el enlace hacia él);
@@ -63,6 +65,11 @@ const es = {
   "footer.home": "Inicio",
   "footer.downloadCv": "Descargar CV (PDF)",
   "footer.email": "Enviar correo",
+  "footer.solutions": "Soluciones para pymes",
+
+  "solutionsBanner.label": "Soluciones para negocios",
+  "solutionsBanner.text": "¿Tienes un negocio? Tengo soluciones de software listas para pymes: menú QR, tienda en línea, agendamiento y más.",
+  "solutionsBanner.cta": "Ver soluciones",
 
   "modal.open": "Abrir opciones de contacto",
   "modal.close": "Cerrar opciones de contacto",
@@ -91,6 +98,8 @@ const en: Record<UIKey, string> = {
   "nav.projects": "Projects",
   "nav.about": "About",
   "nav.cvNewTab": "(PDF, opens in a new tab)",
+  "nav.solutions": "Solutions",
+  "nav.externalSite": "(external site)",
 
   "lang.switcherLabel": "Language",
   "lang.switchTo": "Read this page in English",
@@ -110,6 +119,11 @@ const en: Record<UIKey, string> = {
   "footer.home": "Home",
   "footer.downloadCv": "Download CV (PDF)",
   "footer.email": "Send an email",
+  "footer.solutions": "Solutions for small businesses",
+
+  "solutionsBanner.label": "Solutions for businesses",
+  "solutionsBanner.text": "Run a business? I have ready-made software for small businesses: QR menu, online store, appointment booking and more.",
+  "solutionsBanner.cta": "See solutions",
 
   "modal.open": "Open contact options",
   "modal.close": "Close contact options",

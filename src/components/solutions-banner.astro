@@ -1,0 +1,33 @@
+---
+/**
+ * Franja discreta al final del Home que lleva al sitio de productos
+ * (soluciones.codejairo.me, otro proyecto). Secundaria a propósito:
+ * el público principal del portafolio son reclutadores y empresas.
+ */
+import MagneticButton from "./magnetic-button.astro";
+import { getLangFromUrl, solutionsUrl, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<aside
+  aria-labelledby="solutions-banner-label"
+  class="border-t-[3px] border-ink bg-bone text-ink dark:border-bone dark:bg-ink dark:text-bone"
+>
+  <div class="flex flex-wrap items-center justify-between gap-6 px-4 py-10 md:px-8" data-reveal>
+    <div class="max-w-2xl space-y-2">
+      <p id="solutions-banner-label" class="text-sm font-bold tracking-widest uppercase">
+        {t("solutionsBanner.label")}
+      </p>
+      <p class="text-lg md:text-xl">{t("solutionsBanner.text")}</p>
+    </div>
+    <MagneticButton href={solutionsUrl(lang)} hreflang={lang} variant="acid" strength={0.35}>
+      {t("solutionsBanner.cta")}
+      <svg class="size-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="square" d="M7 17 17 7M8 7h9v9" />
+      </svg>
+      <span class="sr-only">{t("nav.externalSite")}</span>
+    </MagneticButton>
+  </div>
+</aside>

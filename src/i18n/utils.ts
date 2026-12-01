@@ -92,3 +92,10 @@ export function getAlternates(url: URL): { lang: Lang; path: string }[] {
     .map((lang) => ({ lang, path: localizePath(base, lang) }))
     .filter(({ path }) => routeExists(path));
 }
+
+/** Sitio de productos (otro proyecto) en el mismo idioma: soluciones.codejairo.me/ o /en/. */
+export const SOLUTIONS_URL = "https://soluciones.codejairo.me";
+
+export function solutionsUrl(lang: Lang): string {
+  return `${SOLUTIONS_URL}${localizePath("/", lang)}`;
+}

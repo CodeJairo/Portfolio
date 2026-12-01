@@ -1,7 +1,7 @@
 ---
 import ThemeToggle from "./theme-toggle.astro";
 import LanguageSwitcher from "./language-switcher.astro";
-import { getLangFromUrl, localizePath, useTranslations } from "../i18n/utils";
+import { getLangFromUrl, localizePath, solutionsUrl, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -38,6 +38,21 @@ const links = [
           </a>
         ))
       }
+      <!-- Solo desde sm: en móvil no cabe; ahí lo cubren la franja del home y el footer. -->
+      <a
+        href={solutionsUrl(lang)}
+        hreflang={lang}
+        data-magnetic="0.2"
+        class="relative hidden px-2 py-1 text-sm font-bold sm:inline-block md:text-base before:absolute before:inset-x-0 before:bottom-0 before:-z-10 before:h-0 before:bg-acid before:transition-[height] before:duration-200 hover:before:h-full dark:hover:text-ink"
+      >
+        <span data-magnetic-inner class="inline-flex items-center gap-1">
+          {t("nav.solutions")}
+          <svg class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="square" d="M7 17 17 7M8 7h9v9" />
+          </svg>
+          <span class="sr-only">{t("nav.externalSite")}</span>
+        </span>
+      </a>
       <a
         href={t("cv.href")}
         target="_blank"

@@ -7,6 +7,7 @@ import Layout from "../layouts/Layout.astro";
 import Section1 from "./section1.astro";
 import Section2 from "./section2.astro";
 import Section3 from "./section3.astro";
+import SolutionsBanner from "../components/solutions-banner.astro";
 import { getHomeContent } from "../i18n/home";
 import { getLangFromUrl } from "../i18n/utils";
 
@@ -17,4 +18,5 @@ const { meta } = getHomeContent(getLangFromUrl(Astro.url));
   <Section1 />
   <Section2 />
   <Section3 />
+  <SolutionsBanner />
 </Layout>
