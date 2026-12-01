@@ -24,7 +24,6 @@ interface HiginexContent {
     badges: [string, string, string];
     subtitle: string;
     intro: string;
-    liveCta: string;
     modulesLabel: string;
     /** Catálogo, precios, despacho, inventario (mismo orden que los pictogramas). */
     modules: [string, string, string, string];
@@ -80,7 +79,6 @@ const es: HiginexContent = {
     subtitle: "E-commerce B2B de productos de aseo",
     intro:
       "Plataforma comercial desarrollada y transferida exitosamente a una distribuidora de productos de aseo e higiene institucional. Digitalizó el ciclo completo de pedidos: tarifas personalizadas, inventario en tiempo real y despacho coordinado.",
-    liveCta: "Ver plataforma en vivo",
     modulesLabel: "Módulos de la plataforma: catálogo, precios, despacho e inventario",
     modules: ["Catálogo", "Precios", "Despacho", "Inventario"],
     contents:
@@ -174,7 +172,6 @@ const en: HiginexContent = {
     subtitle: "B2B e-commerce for cleaning supplies",
     intro:
       "A commercial platform built and successfully handed over to a distributor of institutional cleaning and hygiene supplies. It digitized the entire order cycle: custom pricing, real-time inventory and coordinated dispatch.",
-    liveCta: "View live platform",
     modulesLabel: "Platform modules: catalog, pricing, dispatch and inventory",
     modules: ["Catalog", "Pricing", "Dispatch", "Inventory"],
     contents: "Contents: catalog with negotiated pricing, cart, checkout, logistics panel and email notifications.",
